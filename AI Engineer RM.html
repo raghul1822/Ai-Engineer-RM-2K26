@@ -1,0 +1,717 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI Engineer RM 2026</title>
+<meta name="claude:search" content="Self-study map for a 56-step AI Engineer curriculum across 13 phases, with a teaching strategy and checkpoint for each phase and a tick-off list for every step.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#EEF2F5; --surface:#FFFFFF; --ink:#1B2631; --muted:#55657A; --line:#D3DCE5;
+  --accent:#0F766E; --accent-soft:#D5EEEA;
+  --tagE:#0F766E; --tagR:#2B5C8A; --tagA:#8A4B1F; --tagO:#5E4E8C;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0F1720; --surface:#17212C; --ink:#E4EBF1; --muted:#9AAABB; --line:#2A3847;
+    --accent:#5EC9BE; --accent-soft:#173B39;
+    --tagE:#5EC9BE; --tagR:#8FB6E0; --tagA:#E0A77A; --tagO:#B7A8E6;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0F1720; --surface:#17212C; --ink:#E4EBF1; --muted:#9AAABB; --line:#2A3847;
+  --accent:#5EC9BE; --accent-soft:#173B39;
+  --tagE:#5EC9BE; --tagR:#8FB6E0; --tagA:#E0A77A; --tagO:#B7A8E6;
+  color-scheme: dark;
+}
+*{box-sizing:border-box}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:860px;margin:0 auto;padding:40px 20px 80px}
+h1,h2,h3{font-family:"Newsreader",Georgia,serif;font-weight:600;line-height:1.2;margin:0}
+h1{font-size:clamp(28px,4.5vw,40px);margin-bottom:10px}
+h2{font-size:24px}
+p{margin:0 0 12px;max-width:68ch}
+.lede{font-size:18px;color:var(--muted)}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:20px 22px;margin:28px 0}
+.loop{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin-top:14px;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.loop div{padding:12px 10px;font-size:14px;border-right:1px solid var(--line);background:var(--surface)}
+.loop div:last-child{border-right:0}
+.loop b{display:block;font-family:"Newsreader",Georgia,serif;font-size:20px;color:var(--accent);font-weight:600}
+.rules{margin:14px 0 0;padding:0;list-style:none}
+.rules li{padding:8px 0;border-top:1px solid var(--line)}
+.rules li:first-child{border-top:0}
+.progress-wrap{display:flex;align-items:center;gap:14px;margin:8px 0 4px}
+.bar{flex:1;height:8px;background:var(--line);border-radius:4px;overflow:hidden}
+.bar span{display:block;height:100%;width:0;background:var(--accent);transition:width .25s ease}
+.count{font-variant-numeric:tabular-nums;font-size:14px;color:var(--muted);min-width:90px;text-align:right}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0}
+button.f{font:500 14px "IBM Plex Sans",sans-serif;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 14px;cursor:pointer}
+button.f[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button.f:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+nav.phases{display:flex;flex-wrap:wrap;gap:6px;margin:24px 0 0}
+nav.phases a{font-size:13px;color:var(--muted);text-decoration:none;border:1px solid var(--line);border-radius:4px;padding:3px 8px;background:var(--surface)}
+nav.phases a:hover{color:var(--ink)}
+section.phase{margin-top:44px;scroll-margin-top:20px}
+.phase-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:10px}
+.phase-head .code{font-family:"IBM Plex Sans",sans-serif;font-size:14px;font-weight:600;color:var(--accent)}
+.phase-head .pdone{margin-left:auto;font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.strategy{margin:14px 0 6px;font-size:16px}
+.checkpoint{font-size:15px;color:var(--muted);background:var(--accent-soft);border-radius:4px;padding:10px 12px;margin:10px 0 16px}
+.checkpoint strong{color:var(--ink);font-weight:600}
+ol.steps{list-style:none;margin:0;padding:0;counter-reset:none;border:1px solid var(--line);border-radius:6px;background:var(--surface);overflow:hidden}
+ol.steps li{border-top:1px solid var(--line)}
+ol.steps li:first-child{border-top:0}
+ol.steps .row{display:grid;grid-template-columns:auto auto 1fr auto;align-items:center;gap:12px;padding:11px 14px}
+ol.steps li:hover{background:var(--accent-soft)}
+ol.steps .row input{cursor:pointer}
+ol.steps input{width:18px;height:18px;accent-color:var(--accent);margin:0}
+.num{font-variant-numeric:tabular-nums;color:var(--muted);font-size:14px;min-width:22px}
+.name{font-size:15px}
+.done .name{text-decoration:line-through;color:var(--muted)}
+.tag{font-size:12px;font-weight:600;border:1px solid currentColor;border-radius:3px;padding:1px 7px;white-space:nowrap}
+.t-E{color:var(--tagE)} .t-R{color:var(--tagR)} .t-A{color:var(--tagA)} .t-O{color:var(--tagO)}
+.hidden{display:none !important}
+.empty{color:var(--muted);font-style:italic}
+.block{margin:16px 0}
+.block h3{font-size:18px;margin-bottom:4px}
+.block ul{margin:0;padding-left:20px}
+.block li{margin:3px 0;max-width:72ch}
+.todo{color:var(--muted);font-style:italic;margin:0}
+.back{margin:0 0 8px;font-size:14px}
+.back a,.pn a{color:var(--accent)}
+.sub{font-size:20px;margin:30px 0 6px;border-bottom:1px solid var(--line);padding-bottom:6px}
+.steplinks{padding-left:20px;margin:0}
+.steplinks li{margin:8px 0}
+.pn{display:flex;justify-content:space-between;gap:16px;margin-top:36px;border-top:1px solid var(--line);padding-top:14px;font-size:15px}
+.donerow{display:flex;gap:8px;align-items:center;margin:12px 0 0}
+.meta{color:var(--muted);font-size:14px}
+.phase-head h2 a,ol.steps a.name{color:var(--ink);text-decoration:none}
+.phase-head h2 a:hover,ol.steps a.name:hover{text-decoration:underline}
+.check{list-style:none;padding:0;margin:0}
+.check li{position:relative;padding:8px 0 8px 28px;border-top:1px solid var(--line);font-size:15px}
+.check li:first-child{border-top:0}
+.check li:before{content:"";position:absolute;left:2px;top:12px;width:14px;height:14px;border:1.5px solid var(--muted);border-radius:3px}
+.check li:before{display:none}
+.check label{display:flex;gap:10px;align-items:flex-start;cursor:pointer;padding:2px 0}
+.check input{margin-top:4px;width:18px;height:18px;accent-color:var(--accent)}
+.ckcount{font-size:14px;color:var(--muted);margin:0 0 6px}
+.loop5{border:1px solid var(--line);border-radius:6px;padding:12px 14px;margin:14px 0;background:var(--surface)}
+.loop5 legend{font-size:14px;color:var(--muted);padding:0 6px}
+.loop5 label{display:flex;gap:8px;align-items:center;padding:4px 0}
+#backup{width:100%;min-height:120px;font:13px/1.4 ui-monospace,monospace;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:8px;margin-top:10px}
+#q{font:14px "IBM Plex Sans",sans-serif;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);min-width:220px}
+.hd{font-size:14px;display:flex;gap:6px;align-items:center}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:18px 0}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:14px}
+.kpi b{display:block;font-family:"Newsreader",Georgia,serif;font-size:26px;font-weight:600;color:var(--accent)}
+.kpi span{font-size:14px;color:var(--muted)}
+.mbar{height:8px;min-width:80px;background:var(--line);border-radius:4px;overflow:hidden}
+.mbar span{display:block;height:100%;background:var(--accent)}
+.dtable{width:100%;border-collapse:collapse;font-size:14px}
+.dtable th{text-align:left;color:var(--muted);font-weight:600;padding:6px}
+.dtable td{padding:8px 6px;border-top:1px solid var(--line);vertical-align:middle}
+.tl{display:flex;height:34px;border:1px solid var(--line);border-radius:4px;overflow:hidden;background:var(--surface)}
+.tl>div{position:relative;height:100%;border-right:1px solid var(--line)}
+.tl>div i{position:absolute;left:0;top:0;bottom:0;background:var(--accent-soft)}
+.tl>div em{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12px;color:var(--ink);font-weight:600}
+.dashcard{display:flex;justify-content:space-between;align-items:center;gap:16px;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:6px;padding:14px 18px;margin:18px 0 6px;text-decoration:none;color:var(--ink)}
+.dashcard:hover{background:var(--accent-soft)}
+.dashcard:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.dc-text{display:flex;flex-direction:column;gap:2px}
+.dc-title{font-family:"Newsreader",Georgia,serif;font-size:19px;font-weight:600}
+.dc-sub{font-size:14px;color:var(--muted)}
+.dc-go{font-size:14px;font-weight:600;color:var(--accent);white-space:nowrap;border:1px solid var(--accent);border-radius:999px;padding:5px 14px}
+.st{font-size:13px;font-weight:600;border:1px solid currentColor;border-radius:999px;padding:2px 10px;white-space:nowrap}
+.st-Notstarted{color:var(--muted)} .st-Inprogress{color:var(--tagA)} .st-Complete{color:var(--accent)}
+.lrow{display:grid;grid-template-columns:200px 1fr 60px;gap:10px;align-items:center;padding:6px 0;font-size:14px}
+.openbox{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 14px;margin:8px 0}
+.openbox summary{cursor:pointer;font-weight:600}
+.openbox ul{margin:6px 0 10px;padding-left:20px}
+footer{margin-top:56px;font-size:14px;color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
+@media (max-width:560px){
+  .loop{grid-template-columns:1fr 1fr}
+  .loop div{border-bottom:1px solid var(--line)}
+  ol.steps .row{grid-template-columns:auto 1fr auto;}
+  ol.steps .row .num{display:none}
+}
+@media (prefers-reduced-motion: reduce){.bar span{transition:none}}
+</style>
+</head>
+<body>
+<main>
+<div id="mapview">
+  <h1>AI Engineer RM 2026</h1>
+  <a class="dashcard" href="#/dashboard"><span class="dc-text"><span class="dc-title">Progress dashboard</span><span class="dc-sub">Steps, checklists, timeline and your next step, all calculated from your ticks.</span></span><span class="dc-go">Open</span></a>
+
+  <div class="panel">
+    <h2 style="font-size:20px">The loop you run on every step</h2>
+    <div class="loop" aria-label="Five-step learning loop">
+      <div><b>1</b>Read the concept and the problem it solves</div>
+      <div><b>2</b>Write a minimal working example</div>
+      <div><b>3</b>Break it on purpose and read the errors</div>
+      <div><b>4</b>Use it in a project you can show</div>
+      <div><b>5</b>Explain it aloud in two minutes</div>
+    </div>
+    <ul class="rules">
+      <li>If you cannot pass step 5, you have not learned the step yet. Go back to step 3.</li>
+      <li>Hold the checkpoint, not the calendar. A phase ends when its checkpoint works, even if it takes longer than planned.</li>
+      <li>Keep one Git commit per study session and one DSA problem per day from Phase R01 onward.</li>
+      <li>At 21 to 28 hours a week, a weekday session of about 3 to 4 hours is enough. Use weekends for the checkpoint build, not for new topics.</li>
+    </ul>
+  </div>
+
+  <div class="panel" aria-live="polite">
+    <div class="progress-wrap">
+      <div class="bar" role="progressbar" aria-label="Steps completed" aria-valuemin="0" aria-valuemax="56" aria-valuenow="0"><span id="barfill"></span></div>
+      <div class="count" id="count">0 of 56 done</div>
+    </div>
+    <div class="filters" role="group" aria-label="Filter steps by tag">
+      <button class="f" data-tag="all" aria-pressed="true">All</button>
+      <button class="f" data-tag="E" aria-pressed="false">Essential</button>
+      <button class="f" data-tag="R" aria-pressed="false">Recommended</button>
+      <button class="f" data-tag="A" aria-pressed="false">Advanced</button>
+      <button class="f" data-tag="O" aria-pressed="false">Optional</button>
+      <input type="search" id="q" placeholder="Search steps and concepts" aria-label="Search steps and concepts">
+      <label class="hd"><input type="checkbox" id="hidedone"> Hide done</label>
+      <button class="f" id="nextinc">Next incomplete step</button>
+    </div>
+    <nav class="phases" aria-label="Jump to phase" id="nav"></nav>
+  </div>
+
+  <div id="phases"></div>
+</div>
+<div id="detailview" hidden></div>
+
+  <footer>
+    <p>Progress is saved in this browser only. Your Excel dashboard remains the record you keep across devices.</p>
+    <p><button class="f" id="reset">Reset all progress</button> <button class="f" id="themebtn">Toggle light or dark</button> <button class="f" id="bk-show">Show backup</button> <button class="f" id="bk-restore">Restore from backup</button></p>
+    <textarea id="backup" hidden aria-label="Backup text: copy to keep, paste to restore"></textarea>
+  </footer>
+</main>
+
+<script>
+const TAGS = {E:"Essential", R:"Recommended", A:"Advanced", O:"Optional"};
+
+const PHASES = [
+  {id:"R01", name:"Foundations",
+   strategy:"Work in the terminal for the first week and type every command yourself rather than copying it. Break things on purpose: wrong permissions, a killed process, a broken pipe. Start the daily DSA habit and daily Git commits on day one, because they are cheapest to build now.",
+   checkpoint:"A Bash script that runs a Python file, uses set -euo pipefail, writes its output to a log, and sits in a GitHub repository.",
+   steps:[["Linux (WSL Ubuntu)","E"],["Bash scripting","E"],["Python core","E"],["OOP in Python","E"],["Python engineering toolkit","E"],["DSA (runs in parallel)","E"],["Git","E"],["GitHub","E"]]},
+  {id:"R02", name:"Web and systems basics",
+   strategy:"Before using any framework, send a raw HTTP request with curl and read the response headers. Run containers you did not build, then stop them and read their logs. Explain the path from browser to server aloud until it is clear.",
+   checkpoint:"A containerised Python script you can start and stop, with an SSH key working against GitHub.",
+   steps:[["Networking and HTTP","E"],["SSH","E"],["Docker (basics)","E"],["JavaScript","R"],["TypeScript","R"]]},
+  {id:"R03", name:"Backend engineering",
+   strategy:"Feed Pydantic bad data on purpose and read every validation error. Build one FastAPI endpoint and test it before adding a second that talks to PostgreSQL. Measure one N+1 query before you fix it, so you can see the difference.",
+   checkpoint:"A tested FastAPI service backed by PostgreSQL, with at least one query you have measured and improved.",
+   steps:[["Pydantic","E"],["FastAPI","E"],["SQL","E"],["PostgreSQL","E"]]},
+  {id:"R04", name:"Data and math",
+   strategy:"Compute each concept in NumPy before reading its formula, so the formula has something to attach to. Run EDA on a real CSV and write three findings in plain English. Plain-English findings are what interviewers ask for.",
+   checkpoint:"An EDA notebook with a short written summary of what the data shows and what it cannot show.",
+   steps:[["Math and statistics for AI","E"],["NumPy","E"],["Pandas","E"],["EDA and visualisation","E"]]},
+  {id:"R05", name:"Machine learning",
+   strategy:"Introduce leakage on purpose, for example by scaling before splitting, and watch the metric look better than it should. Practise explaining one metric and one threshold aloud until you can defend the choice. This is where interview questions start.",
+   checkpoint:"A classifier with a leakage-free pipeline and a written error analysis of its worst predictions.",
+   steps:[["Machine learning","E"]]},
+  {id:"R06", name:"Deep learning",
+   strategy:"Overfit a tiny network on purpose, then add regularisation and compare the training and validation curves. Write one training loop by hand before you use a trainer, so the trainer stops being magic.",
+   checkpoint:"A PyTorch training loop you wrote yourself, with train and validation curves you can explain.",
+   steps:[["Deep learning","E"],["PyTorch","E"]]},
+  {id:"R07", name:"NLP, transformers and Hugging Face",
+   strategy:"Tokenise one sentence and print every token before using any pipeline. Use a Hugging Face model for one task, then rebuild its preprocessing yourself to see what the library hides.",
+   checkpoint:"A text model for one task, with an error analysis that groups its failures by cause.",
+   steps:[["NLP fundamentals","E"],["Transformers","E"],["Hugging Face","E"]]},
+  {id:"R08", name:"LLM engineering",
+   strategy:"Send the same prompt to two providers and compare the output, cost, and latency. Force a structured-output failure and handle it with validation and a retry. Run one local model through Ollama and note where it falls short of an API model.",
+   checkpoint:"A command-line tool that returns validated JSON from a model and logs cost and latency for each call.",
+   steps:[["LLM fundamentals","E"],["LLM APIs","E"],["Prompt engineering","E"],["Context engineering","E"],["Structured outputs","E"],["Llama and open-weight models","R"],["Ollama","R"]]},
+  {id:"R09", name:"Embeddings, vector databases and RAG",
+   strategy:"Build a naive RAG system first and record how it answers before you change anything. Change one thing at a time, such as chunk size or the number of retrieved passages, and log the effect. Add advanced patterns only when your evaluation shows you need them.",
+   checkpoint:"A RAG app over your own documents, with a small evaluation set and a score you can compare across versions.",
+   steps:[["Embeddings","E"],["Vector databases","E"],["RAG","E"],["Advanced RAG","R"]]},
+  {id:"R10", name:"Tool calling, agents and MCP",
+   strategy:"Give a tool a bad return value and watch how the agent recovers, or fails to. Always cap the number of agent steps so a loop cannot run forever. Build a small MCP server with one tool before reaching for a framework that wraps the same idea.",
+   checkpoint:"An agent with two tools, a step limit, and a trace that shows each decision it made.",
+   steps:[["Tool calling","E"],["LangChain","R"],["LangGraph","R"],["MCP","R"],["AI agents","E"],["CrewAI and multi-agent","O"]]},
+  {id:"R11", name:"Docker, caching and cloud deployment",
+   strategy:"Shrink one Docker image step by step and record the size after each change. Build a CI pipeline that fails on a broken test before you deploy anything. Check cloud spending daily while you are on free tiers.",
+   checkpoint:"An app deployed behind CI, with a spending alert or limit set.",
+   steps:[["Docker advanced and Compose","E"],["Redis and background jobs","R"],["CI/CD with GitHub Actions","R"],["Cloud and deploy (AWS or GCP)","E"]]},
+  {id:"R12", name:"GPU, fine-tuning and serving",
+   strategy:"Measure before you optimise: record speed and memory first. Treat GPU work as optional if it is not central to your target roles, and use free or low-cost GPU sessions when you need one. Quantise a small model and compare its quality with the original.",
+   checkpoint:"A quantised model served behind an endpoint, with a measured speed and memory comparison against the original.",
+   steps:[["GPU and CUDA basics","R"],["Quantisation and fine-tuning","A"],["Inference serving (vLLM)","A"]]},
+  {id:"R13", name:"Evaluation, observability and production",
+   strategy:"Write the evaluation set before you tune anything. Trace every LLM call in one project so you can see where time and money go. Use the capstone to connect earlier phases, and rehearse explaining the architecture aloud.",
+   checkpoint:"A capstone with an evaluation suite, traces, a security review, and a written system-design document.",
+   steps:[["AI evaluation","E"],["Observability","R"],["AI security","R"],["LLMOps and MLOps","A"],["Production AI system design","R"]]}
+];
+
+const STEPS = [];
+const BLOCKS = {
+R01:[
+["Linux foundations","kernel, shell and distro; filesystem layout (/etc, /var, /home, /proc); WSL2 architecture; users, root and sudo; apt package management; man, --help and tldr; dotfiles and PATH"],
+["Files, text and redirection","navigation and file operations; viewing files (cat, less, head, tail -f); find; hard vs symbolic links; globbing and quoting; archives (tar, gzip, zip); editors (nano, Vim basics); grep, sed, awk, cut, sort, uniq, tr, tee, xargs, diff, jq; standard streams, pipes and redirection; file type inspection (file); wc; touch, mkdir -p, cp -r, mv, rm"],
+["Processes, storage, permissions and networking","processes, PIDs and signals (SIGTERM vs SIGKILL); jobs, fg/bg and nohup; services (systemctl, journalctl); storage (df, du, mounts, inodes); memory (free); cron; permissions (rwx, chmod, chown, umask); networking tools (ip, ss, ping, curl, wget, dig, traceroute); environment variables (export, env); cron (five-field syntax, @reboot); never chmod 777"],
+["Bash scripting","shebang and executable bit; variables and quoting; command substitution; tests and conditionals ([[ ]], -f, -d, -z, -n); arithmetic $((...)); positional parameters ($1, $@, $#); for and while read loops; functions; exit codes; set -euo pipefail; trap; here-docs; getopts; set -x and ShellCheck; when to move the logic to Python"],
+["Python core","names as references to objects; dynamic typing; is vs == and id(); int (unbounded), float precision, Decimal and Fraction; strings (immutable, f-strings, Unicode, bytes vs str); truthiness and None; type casting; if/elif and match/case (3.10+); loops with break, continue and else; comprehensions and the walrus operator; data structures (list, tuple, set, frozenset, dict, slicing, unpacking with *, shallow vs deep copy, the mutable default argument trap, time complexity); functions (positional, keyword, default and keyword-only arguments, *args and **kwargs, lambda, closures and nonlocal, LEGB scope, docstrings); modules and packages (the import system, __name__ == '__main__', __init__.py, absolute vs relative imports, circular-import pitfalls); iteration (iterables vs iterators, yield, generator expressions, yield from, lazy evaluation, itertools); errors (try/except/else/finally, raise from, custom exception hierarchies, EAFP vs LBYL, exception groups as awareness); files and paths (open modes and encodings, pathlib, with, csv, json, tempfile, shutil); decorators and context managers (decorators with arguments, functools.wraps, __enter__ and __exit__, @contextmanager); typing (hints, X | None, list[int], TypedDict, Protocol, Literal, Callable, running mypy); concurrency intro (the GIL; threads vs processes vs asyncio; I/O-bound vs CPU-bound; concurrent.futures; coroutines, await, gather, tasks); memory and performance (reference counting plus garbage collection, __slots__, timeit, cProfile, generators for memory efficiency); idioms (duck typing, enumerate, zip, any, all, sorted with key, collections Counter, defaultdict, deque and namedtuple, heapq, bisect); regex (groups, greedy vs lazy, anchors, lookahead, re.compile)"],
+["OOP in Python","pillars (encapsulation with _protected and __mangled names; abstraction with ABC, @abstractmethod and Protocol; inheritance, single and multiple, with the MRO and super(); polymorphism through overriding and duck typing); class mechanics (class vs instance attributes, @classmethod, @staticmethod, @property, __init__ vs __new__ as awareness); dunder methods (__repr__ vs __str__, __eq__, __hash__, __lt__, __len__, __iter__, __getitem__, __call__, __enter__ and __exit__, __bool__); @dataclass (frozen, slots, field(default_factory=...)), Enum and total_ordering; descriptors and metaclasses as awareness; design (composition over inheritance, SOLID, DRY, KISS and YAGNI, the Law of Demeter, immutability and value objects); patterns (Strategy, Factory, Adapter, Decorator, Observer, Dependency Injection, and why Singleton is usually avoided); UML class diagrams and designing a small domain model before coding"],
+["Python engineering toolkit","environments and packaging (venv, pip, uv, lockfiles, pyproject.toml, src/ layout, entry points, semantic versioning); code quality (PEP 8, PEP 257 docstrings, PEP 484 type hints, Ruff for lint and format, mypy, pre-commit hooks); testing (unit vs integration, Arrange-Act-Assert, pytest fixtures, parametrize, markers, monkeypatch, tmp_path, mocking, coverage, TDD, optional property-based testing); logging (levels, handlers, formatters, structured JSON logs, never log secrets); configuration (environment variables, .env files, 12-factor config, no hard-coded secrets); debugging (reading tracebacks, breakpoint() and pdb, the VS Code debugger, minimal reproductions, bisecting a bug); CLI design (argparse or Typer, subcommands, exit codes, stdout vs stderr, --help quality); dependency hygiene (pinning, pip-audit, avoiding abandoned packages, licences)"],
+["DSA","analysis (Big-O time and space, amortised cost, best, average and worst case); arrays and strings (prefix sums, two pointers, sliding window, in-place edits); hashing (frequency maps, grouping, seen-sets, the collisions concept); stacks and queues (monotonic stack, matching pairs, BFS queue); linked lists (reversal, fast and slow pointers, merge); binary search (on sorted data and on the answer); sorting (merge, quick and counting sorts, Python's Timsort, sort then sweep, intervals); recursion and backtracking (base case, call stack, memoisation with lru_cache); previews of trees, heaps and graphs (BFS and DFS), drilled in later phases; method (restate, examples, brute force, optimise, code, edge cases, complexity)"],
+["Git","internals (snapshots, not diffs; objects blob, tree, commit and tag; commits form a DAG; branches and tags are refs; HEAD and detached HEAD); daily commands (config, init, clone, status, add -p, commit, log --oneline --graph, diff, show, restore, switch and checkout); branching and merging (fast-forward vs merge commit, conflict resolution, merge --no-ff); history editing (rebase, including interactive squash, fixup and reword; cherry-pick; commit --amend; never rebase shared history); undo toolkit (restore, reset --soft, --mixed and --hard, revert, reflog, stash); remotes (fetch vs pull, push, upstream tracking, --force-with-lease instead of --force); inspection (blame, bisect, log -S, diffs between commits and branches); hygiene (.gitignore, .gitattributes, Conventional Commits, small atomic commits, optional signed commits); workflows (GitHub Flow, trunk-based development, Git Flow as awareness); advanced awareness (hooks, submodules, worktrees, Git LFS); secret leak response (rotate the key first, then clean history with git filter-repo; a pushed key must be treated as compromised); WSL gotcha (CRLF line endings break scripts on Linux; use .gitattributes with * text=auto eol=lf)"],
+["GitHub","profile and repositories (profile README, repo visibility, templates, topics, licences such as MIT and Apache-2.0, README structure); collaboration (issues, labels, milestones, issue and PR templates, forks vs clones, pull requests with drafts, reviews and suggestions, merge strategies); governance (branch protection and rulesets, required checks, CODEOWNERS); automation (GitHub Actions workflow YAML with on, jobs, steps, runs-on and uses; secrets, matrix builds, caching, artifacts; Dependabot); security (2FA, SSH keys vs HTTPS tokens, personal access tokens with least privilege, secret scanning and push protection, never committing .env); publishing (releases and tags, GitHub Pages, Projects boards, Discussions); tooling (GitHub CLI: gh auth login, gh pr create, gh issue list); student perks (GitHub Student Developer Pack; benefits change, so check current offers)"],
+["CS fundamentals","process vs thread; scheduling; stack vs heap; virtual memory and paging; system calls; file systems; IPC; deadlock (four conditions); OSI vs TCP/IP (preview; full depth in R02); race conditions, locks and producer-consumer; interpreted vs compiled execution (CPython bytecode, the dis module, why Python is slower than C); ASCII, UTF-8, floating-point error and integer limits; hashing vs encryption vs encoding (Base64 is not encryption), salting, why secrets never go in code; coupling and cohesion, API vs library, separation of concerns"]
+],
+R02:[
+["Networking and HTTP","OSI vs TCP/IP; IP addressing, CIDR and NAT; ports and sockets (22, 80, 443, 5432, 6379, 8000, 11434); DNS resolution and record types; TCP handshake and congestion control; TLS and certificates; HTTP methods, status codes and headers; REST design (pagination, error format, idempotency keys); auth basics (API keys, Bearer, OAuth2, JWT); browser security (same-origin, CORS, cookies); real-time options (polling, SSE, WebSockets); debugging with curl, dig and traceroute"],
+["SSH","key pairs (ed25519); authorized_keys and known_hosts; ~/.ssh/config; scp, rsync and sftp; tunnels (-L, -R, -D); server hardening (key-only login, no root login); separate keys per purpose"],
+["Docker basics","containers vs VMs; images, layers and build caching; Dockerfile instructions; ports, env files and runtime flags; volumes vs bind mounts; networking and name-based DNS; image hygiene (non-root user, pinned tags); secrets never baked into images; troubleshooting with logs, exec and inspect"],
+["JavaScript","let, const and primitives; === and coercion; destructuring, spread and arrow functions; array methods (map, filter, reduce); ES modules vs CommonJS; errors and try/catch; event loop, promises and async/await; fetch and response.ok; streaming with getReader; DOM events and delegation; npm, package.json and lockfiles; XSS (textContent over innerHTML)"],
+["TypeScript","structural typing; interface vs type; unions and narrowing; generics and utility types (Partial, Pick, Omit); tsconfig and strict mode; runtime validation with Zod (the Pydantic counterpart); generating TypeScript types from OpenAPI"],
+["DSA slot","binary trees (preorder, inorder, postorder); level-order BFS; depth and height"]
+],
+R03:[
+["Pydantic v2","BaseModel and type coercion (lax) vs strict mode; nested models; Optional and defaults (default_factory); Field constraints (gt, ge, min_length, max_length, pattern) and Annotated reusable types; Literal and Enum; field and model validators (before and after); error structure (loc, msg, type); model_validate, model_validate_json, model_dump (exclude_unset, by_alias), model_dump_json and aliases; ConfigDict (extra forbid, frozen, from_attributes); discriminated unions, computed fields and generics (awareness); model_json_schema() (the mechanism behind LLM tool and structured-output schemas); pydantic-settings and SecretStr; Pydantic vs dataclass vs TypedDict at validation boundaries"],
+["FastAPI","ASGI vs WSGI; Starlette and Pydantic underneath; request handling (path, query, header and body params, forms, uploads); response_model; error handling (HTTPException, custom exception handlers, default 422 shape, a consistent RFC 9457-style error format); APIRouter with /api/v1 prefixes and tags, layered structure (routers, services, repositories, schemas); dependency injection (Depends, yield dependencies for DB sessions, overrides in tests); lifespan; BackgroundTasks; middleware (CORS with explicit origins, never * with credentials; request ID and timing; GZip); auth (OAuth2PasswordBearer, JWT expiry, password hashing with Argon2 or bcrypt, API keys via headers, Depends(get_current_user), scopes as awareness); auto OpenAPI docs; health checks (/healthz liveness, /readyz readiness that checks the DB), graceful shutdown and Uvicorn workers; testing with TestClient, httpx.AsyncClient with ASGI transport, pytest-asyncio or AnyIO; StreamingResponse with text/event-stream (SSE) and WebSockets awareness; Flask and Django as alternatives (awareness)"],
+["Async Python in depth","event loop, coroutines, tasks and await as a yield point; concurrency vs parallelism; asyncio.gather, create_task and TaskGroup (3.11+); asyncio.timeout, cancellation, Semaphore and Queue; async with, async for and async generators; blocking calls inside async def freeze the loop (time.sleep, requests, sync DB drivers, heavy CPU); fixes (async libraries, asyncio.to_thread, worker processes); FastAPI runs plain def endpoints in a threadpool but not async def ones; pitfalls (forgetting await, shared mutable state, unbounded concurrency, swallowed task exceptions); async I/O tools (httpx.AsyncClient, asyncpg or psycopg async, SQLAlchemy AsyncSession); when not to use async (CPU-bound work, which needs processes or workers, and trivial scripts)"],
+["SQL (gap-fill and mastery)","data types (identity columns, uuid, timestamptz stored in UTC, numeric for money, jsonb, arrays, enums); constraints (PK, FK with ON DELETE CASCADE or RESTRICT, UNIQUE, NOT NULL, CHECK); joins (inner, left, right, full, self, cross); GROUP BY, HAVING and DISTINCT ON; NULL logic (three-valued logic, COALESCE, the NOT IN trap); subqueries, EXISTS vs IN, CTEs and recursive CTEs; window functions (ROW_NUMBER, RANK, DENSE_RANK, LAG and LEAD, NTILE, running totals, frames); set operations, CASE, generate_series, date_trunc and percentile_cont; upserts (INSERT ... ON CONFLICT DO UPDATE), bulk inserts, RETURNING and UPDATE ... FROM; views vs materialised views; transactions and ACID (SAVEPOINT); isolation levels (Read Committed default, Repeatable Read, Serializable) and read anomalies (dirty, non-repeatable and phantom reads, lost updates), SELECT ... FOR UPDATE and deadlocks; indexes (B-tree, hash, GIN, GiST, composite column order, partial and covering indexes, when indexes don't help); EXPLAIN vs EXPLAIN ANALYZE and join algorithms; ER modelling, normalisation (1NF to 3NF) and deliberate denormalisation; roles and least privilege (GRANT, REVOKE); pg_dump and psql meta-commands; SQL vs NoSQL trade-offs (document, key-value, graph and columnar stores; when relational wins)"],
+["PostgreSQL and data access","MVCC (readers don't block writers), WAL, VACUUM and bloat; Postgres process-per-connection and why pooling matters; JSONB for flexible payloads (e.g. LLM metadata); full-text search (tsvector, tsquery, ts_rank, ts_headline, GIN); SQLAlchemy 2.0 declarative mapping and sessions (one session per request); lazy vs eager loading (selectinload, joinedload); N+1 queries; expire_on_commit=False for async; Alembic migrations (autogenerate, review, upgrade and downgrade); safe migration pattern (add nullable, backfill, then set NOT NULL); repository pattern, unit of work (transaction per request) and schema vs ORM model separation; keyset vs offset pagination; parameterised SQL (ORM for CRUD, Core or raw SQL for analytics); SQLModel, PgBouncer, partitioning and read replicas (awareness)"],
+["API security and reliability","BOLA/IDOR (a user reading another user's object), the most common API flaw in the OWASP API Top 10 (awareness); broken authentication; excessive data exposure (use response_model); mass assignment (use extra='forbid' and separate input and output schemas); SQL injection (never build SQL with f-strings; use bound parameters); password hashing with a slow hash; API keys generated with secrets.token_urlsafe, stored hashed, shown once, and compared with hmac.compare_digest; JWT expiry and secret management; never log tokens; HTTPS terminates at the proxy; strict CORS; security headers (awareness); idempotency keys; rate limiting with 429 and Retry-After; timeouts everywhere; request IDs in logs; consistent error responses"],
+["Architecture and testing","layering (router for HTTP, service for business rules, repository for SQL, then the database; dependencies point inward); domain exceptions mapped to HTTP responses in one place; 12-factor config (everything environment-specific comes from environment variables); testing pyramid (unit tests of services with fakes; API tests against a real Postgres with per-test transaction rollback; authorisation matrix tests; Testcontainers as awareness); OpenAPI as the API contract, with TypeScript types generated from it (links to R02)"]
+],
+R04:[
+["Linear algebra","scalars, vectors, matrices and tensors; shapes and row vs column vectors; dot product; norms (L1, L2); matrix multiplication shape rule; transpose, identity, element-wise vs matrix product; cosine similarity vs Euclidean distance (why cosine is common for embeddings); projections and orthogonality; linear independence, rank, inverse and determinant (conceptual); solving Ax = b; eigenvalues and eigenvectors (intuition); SVD and low-rank approximation (the idea behind PCA and LoRA); PCA via SVD; curse of dimensionality, distance concentration, why normalising vectors matters; embeddings are vectors and a neural layer is a matrix; attention scores are dot products"],
+["Statistics","mean, median, mode, variance, standard deviation, IQR, percentiles, skewness, robust statistics; population vs sample, bias, random vs stratified sampling, selection and survivorship bias; standard error, confidence intervals (what they do and don't mean), bootstrapping; null and alternative hypotheses, p-values (correct interpretation), Type I and II errors, power, effect size; t-tests (one-sample, two-sample, paired), proportion z-test, chi-square, Mann-Whitney, ANOVA (awareness); multiple comparisons (Bonferroni, FDR), p-hacking, peeking; A/B test pitfalls, correlation vs causation, confounders, Simpson's paradox, regression to the mean; Pearson vs Spearman correlation; OLS regression interpretation (preview for R05); A/B test design (metric, randomisation unit, sample size, duration); Bayesian vs frequentist thinking (awareness)"],
+["NumPy","internals (ndarray with dtype, shape and strides; contiguous memory, why it beats Python lists); creation (zeros, ones, arange, linspace, eye, default_rng); indexing (slicing returns views, boolean masks and fancy indexing return copies); broadcasting (align shapes from the right; dimensions must match or be 1) and the common bugs from silent broadcasting; vectorisation (ufuncs, axis semantics, keepdims, np.where, reshape, transpose, concatenate, stack); linear algebra (@, np.linalg.norm, solve, inv, eig, svd; einsum as awareness); selection (argsort, argpartition for top-k without a full sort); numerics (float32 vs float64, overflow, log-sum-exp and stable softmax, allclose vs ==); performance (vectorise before optimising, timeit, memory with nbytes); AI link (brute-force vector search in NumPy is the baseline you compare vector databases against in R09)"],
+["Pandas","Series, DataFrame and Index; nullable dtypes (Int64, string) and category; loc vs iloc, boolean filters, query, assign and method chaining; missing data (isna, fillna, interpolation; MCAR, MAR and MNAR awareness), duplicates, type conversion, .str accessors and standardising categories; to_datetime, .dt, timezones, resample, Grouper, rolling and expanding windows; groupby split-apply-combine, named aggregation, transform, aggregation vs agg vs apply, cut and qcut, ranking; merge (how, validate, indicator), concat, join-key duplication pitfalls; pivot, pivot_table, melt, stack and unstack; I/O (CSV, Excel via openpyxl, JSON via json_normalize, Parquet via pyarrow, read_sql via SQLAlchemy); performance (vectorise instead of apply, downcast numerics, usecols, chunksize, memory_usage(deep=True)); correctness (avoid chained assignment, use .loc, check Copy-on-Write behaviour in your installed version, pandas.testing.assert_frame_equal); schema checks at pipeline boundaries (pandera, or Pydantic for row-level checks); DuckDB and Polars as alternatives"],
+["EDA and visualisation","workflow (question, structure, quality, univariate, bivariate, multivariate, hypotheses, conclusions); quality checks (missingness patterns, duplicates, inconsistent categories, impossible values, unit mismatches, outliers via IQR, z-score and MAD, constant and high-cardinality columns); leakage clues (near-perfect predictors, features that encode future information, identifier proxies); distribution work (log transforms, skew, class imbalance, segment analysis, time-series trend and seasonality); chart choice (histogram, box, scatter, line, bar, heatmap; when not to use pie or 3D); Matplotlib object-oriented API (Figure/Axes), Seaborn for statistical plots, Plotly for interactivity (Streamlit-friendly); honest visuals (axis labels and units, no truncated bars, colour-blind-safe palettes); reproducibility (seeds, pinned dependencies, raw, interim and processed folders, notebooks for exploration only with logic in .py modules, Restart and Run All before sharing, nbstripout or jupytext for clean diffs)"],
+["Analytics and business thinking","KPI definition (numerator, denominator, grain, time window); metric trees and guardrail metrics; funnels, cohorts, retention, RFM segmentation and Pareto analysis; A/B readouts (effect size vs statistical significance); insight, implication and recommendation; data dictionary, assumptions log and limitations section; Excel pivots and Power BI map onto pivot_table and SQL views so the numbers reconcile"],
+["Pipelines (light)","idempotent transforms; raw, clean and curated layers; logging row counts at each step; assertions at boundaries; filter and aggregate in SQL, reshape and model in pandas"],
+["Calculus and optimisation","derivatives as slopes; partial derivatives and the gradient; chain rule; gradient descent, learning rate, batch vs mini-batch vs stochastic; convergence, divergence, local minima, saddle points, convexity intuition; numerical gradient checks; loss surfaces; derivatives of sigmoid, softmax and cross-entropy (awareness); Jacobian, Hessian, momentum and Adam (R06, awareness); backpropagation is the chain rule applied systematically"],
+["Probability","events, conditional probability, independence, Bayes' theorem and the base-rate fallacy; PMF, PDF and CDF; expectation, variance, covariance and correlation; Bernoulli, Binomial, Poisson, Uniform, Normal, Exponential and Beta (awareness); law of large numbers and central limit theorem; maximum likelihood intuition (why we minimise cross-entropy); MAP (awareness); sampling experiments with np.random.default_rng(seed); entropy, cross-entropy, KL divergence and perplexity (how LLMs are scored); softmax outputs a probability distribution and temperature reshapes it before sampling"]
+],
+R05:[
+["Theory you must be able to explain","bias-variance trade-off; under- and overfitting; learning and validation curves; regularisation (L1 sparsity vs L2 shrinkage); curse of dimensionality; loss functions (MSE, MAE, Huber, log-loss); the i.i.d. assumption"],
+["Data preparation and features","train, validation and test discipline (the test set is touched once); imputation (simple, KNN, iterative) and missing-indicator features; scaling (standard, MinMax, robust) and which models need it; encoding (one-hot with handle_unknown and min_frequency, ordinal, frequency, target encoding with cross-fitting); time features (hour, day, month, cyclic encoding, elapsed time); log transforms, binning, interactions and TF-IDF for text; feature selection (filter, wrapper, embedded, permutation importance); Pipeline, ColumnTransformer and custom transformers (BaseEstimator, TransformerMixin, FunctionTransformer, set_output)"],
+["Leakage and validation","leakage types (target, preprocessing, temporal, group, duplicates, label availability); defences (everything learned from data inside the Pipeline; features checked against the prediction-time audit); splitters (KFold, StratifiedKFold, GroupKFold, StratifiedGroupKFold, TimeSeriesSplit, repeated CV); honest evaluation (untouched holdout, nested CV, confidence intervals on scores, avoiding snooping through repeated tuning)"],
+["Metrics, thresholds and calibration","confusion matrix; precision, recall, F1 and F-beta; ROC-AUC vs PR-AUC (prefer PR-AUC for rare positives); log-loss, Brier score, MCC; multiclass averaging (macro, micro, weighted); imbalance (class_weight, threshold moving, SMOTE only inside CV folds); cost-based thresholds, precision@k and recall at fixed precision; calibration (reliability curves, Platt and isotonic, why ranking quality is not probability quality); regression metrics (MAE, RMSE, R-squared, MAPE caveats, residual analysis); ranking metrics (NDCG, reused for RAG in R09)"],
+["Tuning and experiments","parameters vs hyperparameters; GridSearchCV, RandomizedSearchCV and Optuna; early stopping for boosting; sensible search spaces; fair comparison on identical splits; reproducibility (random_state, pinned versions); experiment tracking"],
+["Interpretability and error analysis","global explanations (linear coefficients, permutation importance, which is less biased than impurity importance, partial dependence and ICE); local explanations (SHAP and LIME, awareness); error analysis (inspect the worst mistakes, slice metrics by segment, find data problems as well as model problems); sensitive features, proxies and fairness basics; responsibility cards (intended use, data, metrics, limits)"],
+["Productionising classical ML","joblib for your own artifacts; never unpickle untrusted files (pickle can execute code); pin the same scikit-learn version for training and serving; skops and ONNX (awareness); the Pydantic input schema as the feature contract; online vs batch serving; loading the model once at startup (FastAPI lifespan); prediction logs (inputs, outputs, model version, timestamp); data drift (PSI, KS test), concept drift and performance decay; schema, invariance and golden-prediction tests with a must-beat-baseline CI gate; model versioning, shadow and canary deployment (awareness)"],
+["ML and LLM bridge","TF-IDF with logistic regression as the text baseline to beat in R07 and R08; when classical ML beats an LLM (cost, latency, stability, labelled data available) and when it doesn't; precision and recall thinking applies unchanged to LLM classification and RAG evaluation"],
+["Problem framing and baselines","supervised (classification, regression), unsupervised (clustering, dimensionality reduction, anomaly detection), semi- and self-supervised, reinforcement (awareness); define the target and the prediction time; audit which features are known at prediction time; decide what decision the prediction supports; baselines (majority class, simple heuristic, linear model) that a complex model must beat; cost of false positives vs false negatives; offline vs online metrics; when not to use ML"],
+["Algorithm families","linear, ridge, lasso, elastic net and logistic regression (regularisation strength C or alpha); k-NN (scaling matters) and Naive Bayes; kernel SVM (awareness; scales poorly); decision trees (depth, leaf size) and random forest (bagging reduces variance); gradient boosting (HistGradientBoosting, XGBoost, LightGBM, CatBoost; reduces bias, strong on tabular data); unsupervised methods (k-means, DBSCAN, hierarchical, GMM, silhouette score and the limits of the elbow method, PCA, UMAP for visualisation only, Isolation Forest and LOF for anomalies); time series (awareness: lag and rolling features, chronological splits, never shuffle); rule of thumb: on tabular data, boosted trees are the strong default and deep learning is rarely the first choice"]
+],
+R06:[
+["Neural network foundations","perceptron, MLP, layers, parameters and capacity; universal approximation (intuition); activations (sigmoid, tanh, ReLU, Leaky ReLU, GELU, SiLU) and why non-linearity is required; softmax; losses (MSE, MAE, Huber, BCE with logits, cross-entropy on logits, label smoothing); backpropagation (computational graph, local gradients, reverse-mode autodiff); failure modes (vanishing and exploding gradients, dead ReLUs); initialisation (Xavier, He) and why zeros fail; sanity check: initial cross-entropy near ln(classes), about 2.30 for 10 classes"],
+["CNNs","convolution (kernels, stride, padding, dilation, channels); output size floor((W - K + 2P) / S) + 1; parameter count (K*K*C_in + 1) * C_out; weight sharing, locality, translation equivariance; pooling (max, average, global average), 1x1 convolutions, receptive field and feature hierarchy; architectures (LeNet, AlexNet, VGG, ResNet residual blocks, MobileNet and EfficientNet awareness); transfer learning (freeze the backbone and train a head; fine-tune the last blocks with a smaller learning rate; use the pretrained model's normalisation); augmentation (flips, crops, colour jitter; training split only); evaluation (accuracy and top-k, per-class precision and recall, confusion matrix, error galleries, robustness to blur and brightness); awareness of detection (YOLO), segmentation (U-Net), vision transformers and Grad-CAM"],
+["Sequence models","RNNs (hidden state, backpropagation through time, truncation); vanishing gradients; LSTM and GRU gates (intuition); bidirectional models; embedding layers; padding and masking; teacher forcing; seq2seq models"],
+["Representation and generative awareness","autoencoders (bottleneck, denoising) as a first embedding model; VAEs; GANs and diffusion models at concept level; contrastive learning as the idea behind sentence embeddings (used in R07 and R09)"],
+["Optimisation and training dynamics","optimisers (SGD, momentum and Nesterov, RMSProp, Adam, AdamW with decoupled weight decay); learning rate as the key hyperparameter (range test; step, cosine, warmup, OneCycle and ReduceLROnPlateau schedules); batch size, gradient accumulation and gradient clipping; early stopping and checkpointing the best model; reading curves (underfitting, overfitting, divergence, plateaus); regularisation and normalisation (weight decay, dropout active only in training, augmentation on training splits only, label smoothing, BatchNorm in train vs eval mode, residual connections and gradient flow); debugging ladder (check data, check shapes, verify initial loss, overfit a single batch, sweep the learning rate, add regularisation, then scale up)"],
+["PyTorch","tensors (dtype, device, shape ops: view, reshape, permute, squeeze, unsqueeze; views vs copies); autograd (requires_grad, backward, gradient accumulation and zero_grad, no_grad vs inference_mode, detach); modules (nn.Module with __init__ and forward, parameters vs buffers, nn.Sequential, state_dict, train and eval); Dataset and DataLoader (batch size, shuffle, num_workers, collate functions); training loop (forward, loss, zero_grad, backward, clip, step, scheduler); CrossEntropyLoss takes raw logits and class indices, with no softmax first; devices (CPU vs GPU, mixed precision with autocast and GradScaler, torch.compile awareness); saving (state_dict plus optimiser, scheduler and epoch; torch.load with weights_only=True); ecosystem (torchvision datasets, transforms v2 and pretrained models; torchinfo summaries; timm as optional; torchmetrics and Lightning as awareness; TensorBoard; ONNX and TorchScript awareness)"],
+["Keras to PyTorch map","model.fit becomes an explicit training loop; tf.data becomes Dataset and DataLoader; GradientTape becomes autograd (loss.backward()); compile(loss, optimizer) becomes creating loss_fn and optimizer objects; Sequential and subclassing become nn.Sequential and nn.Module; NHWC becomes NCHW (channels first); categorical cross-entropy after softmax becomes CrossEntropyLoss on logits; model.save becomes state_dict checkpoints; the BatchNorm training flag becomes model.train() and model.eval()"],
+["Deep learning engineering","compute budgeting (parameters vs FLOPs; why small images and transfer learning make CPU work feasible); memory (batch size; avoid keeping the graph alive by storing tensors, use loss.item(); no_grad during evaluation); experiment management (config files, seeds, TensorBoard or MLflow logging, best-checkpoint saving); DL-specific leakage (augmenting before splitting, near-duplicate images across splits, tuning on the test set); testing DL code (shape tests, overfit-one-batch test, determinism test, gradient-flow test for None or zero gradients, loss-decreases smoke test); diagnostics (gradient norms, activation statistics, loss and accuracy curves, misclassified-image galleries); deployment awareness (CPU-only wheels, ONNX Runtime, quantization in R12, batching, latency measurement)"],
+["Bridge to LLMs","what carries over unchanged: autograd, AdamW, warmup and cosine schedules, LayerNorm, residual connections, next-token cross-entropy (maximum likelihood, from R04); perplexity = exp(cross-entropy loss); what is new for LLMs (scale, attention, tokenisation, decoding) is covered in R07 and R08"]
+],
+R07:[
+["Text processing and classical NLP","Unicode normalisation, case, punctuation and stop words; stemming vs lemmatisation; regex; bag of words, n-grams, TF-IDF and BM25 (reused for hybrid search in R09); tasks (classification, NER, POS awareness, QA, summarisation, translation, similarity, language modelling); metrics (accuracy and macro-F1, seqeval for NER, exact match and F1 for QA, perplexity, BLEU and ROUGE with their limits, BERTScore awareness); non-Latin scripts, code-mixing and romanised text (for example Tamil in Latin letters); tokenisers trained mostly on English need many more tokens for Indian scripts, which raises cost and latency and shrinks effective context; spaCy and NLTK for classical pipelines (awareness)"],
+["Tokenization","byte-pair encoding (merge the most frequent pair repeatedly); WordPiece, Unigram and SentencePiece; byte-level BPE (GPT-2 style, no unknown tokens); vocabulary size trade-offs (sequence length vs embedding table size); subword fragmentation; special tokens ([CLS], [SEP], [PAD], BOS and EOS, <|endoftext|>, chat-role tokens); attention masks, truncation, padding (static vs dynamic), offset_mapping, word_ids() for alignment and apply_chat_template; quirks (digits, whitespace, code, emoji, multilingual text, leading-space tokens); tokens, not words, determine price, latency and context usage (tiktoken for OpenAI-style counts)"],
+["Embeddings","one-hot to dense static vectors (word2vec, GloVe, the distributional hypothesis) to contextual embeddings (BERT) to sentence embeddings (SBERT: mean pooling, contrastive training); cosine similarity, normalisation and dimensionality; nearest-neighbour search (using your R04 NumPy top-k); bi-encoders (fast, precomputable) vs cross-encoders (accurate, slow, used for reranking in R09); pitfalls (domain mismatch, negation and numbers, language mismatch, anisotropy awareness); evaluate with retrieval recall@k on your own data first, and use the MTEB leaderboard only as a starting guide"],
+["The transformer","why RNNs forget long-range context and attention connects any two positions directly; queries, keys and values; softmax(QK^T / sqrt(d_k)) V and why we scale by sqrt(d_k) (keeps softmax out of saturation); padding vs causal masks; multi-head attention; position information (sinusoidal, learned, relative, RoPE and ALiBi awareness); the block (self-attention, residual and LayerNorm, feed-forward about 4x model dimension, pre-LN vs post-LN); architectures (encoder-only BERT for understanding, decoder-only GPT and Llama-style for generation, encoder-decoder T5 and BART); scaling facts (about 12 * d^2 parameters per layer; attention cost grows with n^2 in sequence length; KV cache trades memory for speed); efficiency awareness (FlashAttention, grouped-query attention, mixture of experts); decoding (greedy, beam search, temperature, top-k, top-p, repetition penalties) and why hallucination is a property of next-token prediction without grounding"],
+["Pretraining","causal language modelling (next token); masked language modelling (BERT); span corruption (T5); data collection, deduplication and quality filtering (awareness); scaling laws and compute-optimal training (awareness)"],
+["Hugging Face ecosystem","models, datasets and Spaces; model cards and licences (Apache-2.0, MIT, gated models, community licences such as Llama's); safetensors; core API (pipeline(), AutoTokenizer, AutoModel, AutoModelForSequenceClassification, AutoModelForCausalLM, model.generate()); datasets (load_dataset, batched map, filter, splits, streaming for large data); training (Trainer, TrainingArguments, DataCollatorWithPadding, evaluate library, Accelerate awareness); CPU-friendly small models (DistilBERT, MiniLM-class) with dynamic padding and length-sorted batches; check your installed transformers version for argument names, and check a dataset's page if it no longer loads (newer releases dropped loading scripts)"],
+["Fine-tuning basics","decision (zero-shot vs embeddings plus classifier vs fine-tuning vs LLM prompting, chosen by data size, accuracy need, cost, latency and privacy); hyperparameters (learning rate about 2e-5 to 5e-5 for BERT-style models, 2 to 4 epochs, warmup, weight decay, max length); seed sensitivity (run 3 or more seeds and report mean and std); imbalance and small data (class weights, stratified splits, early stopping); PEFT and LoRA (freeze the base model and train low-rank adapters; QLoRA adds 4-bit base weights); catastrophic forgetting; the path from base model to assistant (SFT, RLHF, DPO) at awareness level"],
+["Task patterns","text classification ([CLS] or pooled output plus a head); token classification and NER (labels aligned to subword tokens); semantic search (bi-encoder plus vector similarity; reranking in R09); zero-shot classification (awareness)"],
+["Evaluation and error analysis for NLP","baselines first (your R05 TF-IDF with logistic regression is the bar to beat); macro-F1 and per-class F1; confusion pairs; slicing by length, language and topic; robustness to typos, paraphrase and transliteration; calibration of predicted probabilities"],
+["Engineering for transformer models","dynamic padding, length-sorted batches, batch inference and inference_mode; dynamic int8 quantization for CPU; distillation (DistilBERT) and ONNX Runtime (awareness); load once in the lifespan, input-length guard, timeouts, CPU-bound work kept off the event loop, batch endpoint; privacy (don't log raw user text by default; log hashes or lengths; PII awareness); testing (tokenizer round-trip and truncation tests, label-alignment tests, golden predictions on fixed inputs, seeded determinism on a tiny subset, causal-mask leakage test for decoders)"]
+],
+R08:[
+["LLM fundamentals","training stages; interface; tokens and limits; sampling; reasoning models; multimodal; model choice; open vs closed models; lifecycle (models get deprecated, so pin exact model IDs and re-run evals before upgrading); latency (time to first token vs tokens per second; streaming for perceived speed); behaviour (hallucination, knowledge cutoffs, sensitivity to phrasing, refusals)"],
+["Provider APIs","request and response; streaming; reliability; secrets; SDKs vs raw HTTP; OpenAI-compatible endpoints; cost control; observability; structured output; uncertainty; long inputs; multilingual; stop reasons (normal end, truncated by length, tool request, refusal); provider features to check against current docs (structured outputs via output_config.format with constrained decoding, prompt caching with a 5-minute default and a 1-hour option, Ollama JSON schema in the format field)"],
+["Context engineering","what goes in: system instructions, tool definitions, retrieved documents, conversation history, memory, tool results and examples; reserve output tokens, track tokens per section, and drop or compress the least valuable context first; more context is not better (irrelevant or noisy context hurts, and information buried in the middle of long inputs is easier to miss); conversation management (sliding windows, summarisation or compaction, selective memory, notes kept outside the context); delivery (just-in-time retrieval vs preloading, trimming tool outputs); cost and latency (stable prefix for caching, short dynamic suffix); safety (filter personal data and secrets before assembling context); the context builder is deterministic code, unit-tested against token budgets and ordering rules"],
+["Structured outputs and validation","level 1: ask for JSON in the prompt and parse it (fragile); level 2: provider-side schema enforcement (Anthropic structured outputs, OpenAI-style response_format, Ollama format), which gives valid syntax and schema; level 3: level 2 plus Pydantic validation, business-rule checks, and a repair retry that feeds back the validation errors (the production standard); schema design (flat where possible, descriptive field names and descriptions, enums for categories, an explicit unknown option, no unsupported schema features); for extraction, ask for evidence snippets that support each value"],
+["Local and open-weight models","families (Llama, Qwen, Gemma, Phi, Mistral; names change quickly, so confirm current options on the Ollama library); licences differ (Apache-2.0, Llama community licence, Gemma terms; read the model card before commercial use); memory (weights are about parameters x bits / 8, plus overhead; the KV cache grows with context length); 4-bit (for example Q4_K_M GGUF) is the usual sweet spot on CPU; Ollama (local server on port 11434; pull, run, list, ps, show, create; REST API plus OpenAI-compatible /v1; Modelfile with FROM, PARAMETER and SYSTEM; num_ctx; keep_alive); llama.cpp and LM Studio (same engine family, different front-ends); vLLM for GPU serving (R12); limits (weaker instruction-following and JSON reliability, much weaker small multilingual and Tamil quality, unreliable tool use); when local wins (privacy, offline work, free experimentation, fallback in your gateway); on an 8 GB laptop, a 3B to 4B model at 4-bit with num_ctx 2048 to 4096 is practical, 1B to 2B is safer, and 7B to 8B will swap; Windows and WSL take much of 8 GB, so run Ollama inside WSL and raise the WSL memory cap in .wslconfig to about 5 GB while experimenting (or run Ollama natively on Windows, which needs WSL mirrored networking to reach localhost:11434); measure tokens per second and memory with ollama ps; use local models for learning, experiments, classification and simple extraction, and hosted models for quality baselines and reliable tool use"],
+["Evaluating LLM output","golden set of 30–100 cases; exact match and field-level precision and recall; LLM-as-judge with known pitfalls (position and verbosity bias)"],
+["Safety, security and reliability","prompt injection (direct from the user; indirect from instructions hidden in documents, web pages and emails); defences (treat retrieved text as data, delimit it, give the model no unnecessary tools, validate outputs in code); output handling (sanitise before rendering to prevent XSS, never eval or shell-execute model output, validate against schemas); privacy (redact personal data before sending to third parties, understand retention terms, minimise logging); hallucination control (grounding, evidence quotes, I-don't-know paths, human review for low-confidence results); reliability (timeouts, retries, circuit breaker, fallback chain from primary to secondary to local, exact-match response cache, budget guard); reference: OWASP Top 10 for LLM Applications"],
+["Engineering patterns","LLM client abstraction (a Protocol plus adapters); prompt templates as code; config-driven model selection; concurrency with a semaphore to respect rate limits; exact-match caching; a fake LLM for tests and record/replay fixtures"],
+["Prompt engineering","structure (clear task, context, constraints and output format; delimiters or XML-style tags to separate instructions from data); few-shot examples that are diverse and include edge cases (order matters); reasoning (ask for steps where useful; with reasoning-capable models, don't force verbose chain-of-thought; decompose complex jobs into chained prompts); uncertainty (explicitly allow unknown or not found); long inputs (documents first, question last; ask for supporting quotes); multilingual (state the output language; evaluate each language separately); prompts as code (Jinja2 templates, version control, a test set, scoring, regression checks); antipatterns (vague asks, contradictory rules, hidden requirements, enormous prompts, vibe-check-only testing); awareness of automated prompt optimisation (DSPy)"]
+],
+R09:[
+["Embeddings for retrieval","dimension and maximum input tokens (commonly 512); multilingual support, licence, CPU speed and domain fit (leaderboards such as MTEB only shortlist candidates); small CPU-friendly models (all-MiniLM-L6-v2 at 384 dimensions, bge-small-en-v1.5, multilingual-e5-small; check the leaderboard for current multilingual options); query vs document instructions (for example E5's query: and passage: prefixes, BGE's query instruction), where forgetting them silently lowers quality; cosine, dot product and L2 give the same ranking on normalised vectors, so normalise consistently; truncation, batching, caching embeddings by content hash, and re-embedding everything when the model changes; awareness of sparse neural retrievers (SPLADE), late-interaction models (ColBERT), Matryoshka embeddings, multimodal embeddings (CLIP) and fine-tuning on domain pairs"],
+["Vector search","exact search (brute force with NumPy or FAISS Flat: perfect recall, cost grows linearly, fine up to a few hundred thousand vectors); approximate search (HNSW with M, ef_construction and ef_search; IVF with nlist and nprobe; product quantization for compression; DiskANN awareness); measuring approximate search (recall@k against exact search, with latency and memory); metadata filters before or after ANN search (post-filtering can return fewer than k results, so test filtered search); hybrid search (dense plus sparse from BM25 or Postgres full-text, fused with Reciprocal Rank Fusion, score = sum of 1/(k + rank) with k about 60; dense handles paraphrase, sparse handles identifiers, acronyms and exact terms); pgvector (vector(n) type; <-> for L2, <=> for cosine distance, <#> for negative inner product; HNSW and IVFFlat indexes; tune hnsw.ef_search; works alongside full-text search in the same database); dedicated stores (Qdrant, Chroma, FAISS as a library, Pinecone, Weaviate, Milvus and Elasticsearch/OpenSearch as awareness); choosing one by scale, filtering needs, hybrid support, operational burden, cost, and whether it keeps data in one place"],
+["Document ingestion","parsing (Markdown and HTML to structured text with heading hierarchy; PDF text with PyMuPDF; tables with pdfplumber; scanned PDFs need OCR, awareness; Office files, awareness); cleaning (remove headers, footers and navigation boilerplate; fix hyphenation and encoding; preserve code blocks); metadata (source and URL, title, section, page, date or version, language, access-control tags); dedup and updates (content hashes, near-duplicate detection awareness, upsert changed documents, delete removed ones); failure modes (garbled multi-column PDFs, lost tables, broken code, empty chunks); privacy (PII handling before indexing; document-level permissions)"],
+["Chunking","strategies (fixed size with overlap; recursive splitting; splitting on headings and keeping the section path; sentence-based; semantic chunking on embedding-based boundaries; parent-child retrieval, where you retrieve small chunks and return larger context); trade-offs (small chunks match precisely but lose context, large chunks dilute the embedding and waste tokens); enrichment (prepend the document title and section path to each chunk; an LLM-written context sentence per chunk, indexed alongside it); stable IDs (derive IDs from content or position so evaluation labels survive re-chunking; label ground truth at document or section level, not raw chunk IDs); rule: choose chunk size by measuring retrieval recall, not by intuition"],
+["Retrieval pipeline","query processing (cleaning, rewriting into standalone questions, multi-query, query expansion, HyDE which embeds a hypothetical answer, decomposition into sub-questions, step-back prompting); candidate retrieval (dense, sparse or hybrid; retrieve generously, for example top 20 to 50); reranking (cross-encoders score query and passage pairs jointly, slower but much more accurate than bi-encoders; rerank the top candidates down to 3 to 8; LLM rerankers and hosted rerank APIs are alternatives); selection (score thresholds, diversity with MMR, de-duplication, token budget via the R08 context builder); routing and filters (choose an index or apply metadata filters, including LLM-extracted filters that you validate); if the best score is low, say you couldn't find it instead of generating"],
+["Generation with retrieved context","grounded prompts (answer only from the provided context, cite by source ID, say 'not found' if absent, treat context as untrusted data); code checks (cited IDs must exist in the retrieved set, and quoted spans must appear in those chunks); conversation (condense follow-ups into standalone queries; limit history); conflicts and gaps (contradictory sources, partial answers, out-of-scope questions); long context vs RAG (long windows don't remove the need for RAG: large corpora, freshness, access control, citations, cost and latency still favour retrieval); output (streaming, structured answers with answer, citations and confidence, multilingual answers)"],
+["Advanced RAG patterns","apply only when your evaluation shows the problem; hybrid retrieval with reranking (missed exact terms, poor ordering); query rewriting, multi-query and HyDE (vague or conversational queries; measure results); parent-child retrieval (context too small after precise matching); contextual retrieval (chunks that lose meaning out of context; costs LLM calls at ingestion); metadata filtering and routing (multi-source or multi-tenant corpora; access control must be enforced here); agentic and iterative retrieval (multi-hop questions; built properly in R10); corrective and self-reflective RAG (detect bad retrieval and retry; awareness); GraphRAG and RAPTOR (global or multi-hop questions over large corpora; awareness, heavy); semantic caching (repeated questions; awareness, R13); fine-tuned embeddings (domain vocabulary; stretch)"],
+["RAG evaluation","metrics (recall@k, precision@k, hit rate, MRR and nDCG, at document or section level; faithfulness or groundedness, answer relevance, answer correctness against a reference, citation accuracy, abstention on unanswerable questions); golden set (80+ questions across single fact, multi-chunk, comparison, unanswerable, out-of-scope and adversarial or injection cases; hand-write about half and generate the rest synthetically, then filter); baselines (a no-retrieval run shows what retrieval adds; naive RAG is the retrieval baseline); judging (LLM-as-judge calibrated against about 30 human labels; Ragas and DeepEval help, but understand what each metric computes); reporting (ablation tables with bootstrap confidence intervals, cost and latency per stage, and a failure taxonomy: retrieval miss, chunk split, wrong ranking, context ignored, hallucination despite context, bad citation); debugging order (retrieval first, then context assembly, then generation)"],
+["Production concerns","indexing (batch, idempotent and incremental jobs; index versioning; embedding-model migration with a blue/green index swap); latency budget (query embedding and vector search in milliseconds, CPU reranking in hundreds of milliseconds, LLM in seconds; stream the answer); security (tenant isolation tests, indirect prompt injection through documents, PII and data-leakage controls); monitoring (empty-retrieval rate, score distributions, thumbs up and down, a log of unanswered questions as a content-gap to-do list; never log raw sensitive text); cost (embedding once vs per query, reranker cost, generation tokens, caching); privacy (avoid sending sensitive chunks to third-party models)"]
+],
+R10:[
+["Agent fundamentals","LLM calls orchestrated by code along predefined paths (workflows) vs an agent where the LLM decides the next step in a loop using tools; workflow patterns (prompt chaining, routing, parallelisation, orchestrator-workers, evaluator-optimiser), preferred when steps are known; when agents fit (open-ended tasks with unpredictable step counts, tolerable or recoverable errors, value that justifies the cost); the loop (perceive input, reason or plan, act via a tool call, observe the result, repeat until done); planning styles (ReAct, plan-and-execute, reflection and self-critique); failure modes (infinite loops, wrong tool, malformed arguments, compounding errors, context bloat, runaway cost, prompt injection through tool results); controls (final-answer detection, step, token, time and dollar budgets, repetition detection, explicit give-up paths); memory (short-term context window, long-term summaries, vector memory and key-value stores, episodic vs semantic, write policies, forgetting and privacy)"],
+["Tool calling in depth","where tool code runs (server tools such as web search run on the provider's infrastructure; client tools run in your application); the flow for a client tool (tool-use block, your code performs the call, follow-up request returns a tool_result); parallel tool calls (enabled by default in recent models; disable with disable_parallel_tool_use in tool_choice; return exactly one result per call, in a single user message); tool definitions count as input tokens; schemas (name, description, JSON-schema parameters; say what the tool does, when to use it and when not to); design principles (few, well-named, non-overlapping tools; narrow parameters; concise outputs; pagination and size limits; idempotency; helpful error messages); loop mechanics (stop reasons, tool-use IDs, tool_choice auto, any, specific or none; truncated tool calls when max_tokens is hit); execution (validate arguments with Pydantic; timeouts; retries only for idempotent tools; return errors as flagged tool results so the model can recover); permissions (least privilege, allow-lists for paths, domains and tables, read-only vs write tools, approval gates for destructive or costly actions, no secrets in tool outputs); scaling tools (selection accuracy drops with many tools; group, namespace or load tools dynamically); code-execution tools need real sandboxing"],
+["LangChain 1.x","create_agent is the standard agent constructor in LangChain 1.x (replacing the older create_react_agent); @tool and chat-model initialisation; middleware is the customisation mechanism (summarisation, human approval, PII handling, call limits); create_agent, @tool, chat-model initialisation, structured output strategies and content blocks; LCEL and runnables as awareness; older functionality moved to langchain-classic, so check the version a tutorial targets; provider packages (langchain-anthropic, langchain-openai, langchain-ollama); structured output strategies and content blocks; LCEL and runnables as awareness; alternatives (LlamaIndex agents, PydanticAI, OpenAI Agents SDK, Google ADK, Claude Agent SDK, smolagents, AutoGen or Microsoft Agent Framework, with status checked); engineering stance (pin versions, keep business logic in plain functions, wrap framework calls behind thin adapters)"],
+["Model Context Protocol (MCP)","architecture (host app, client as connection manager, server exposing your tools and data; JSON-RPC messages; capability negotiation); primitives (tools for actions, resources for data loaded into context, prompts as reusable templates; sampling, elicitation and roots as client-side awareness); resources as read-only data, tools as computation that may have side effects; transports (stdio for local subprocesses, Streamable HTTP for remote servers, replacing SSE in production); building servers (FastMCP decorators, typed inputs and structured outputs, lifespan for shared resources such as a database pool, progress reporting); protecting servers with the OAuth 2.0 interface, and elicitation for asking the user mid-call; testing (unit-test tool functions, integration-test through a client session, MCP Inspector); deployment modes (local desktop-spawned servers vs remote servers that require authentication); security (treat third-party servers as untrusted code, watch for tool poisoning, least privilege, validate every input, rate limits and audit logs, confirm destructive actions, pin and review versions, no secrets in tool outputs); positioning (MCP standardises discovery and transport across apps, unlike one-off function calling or REST, which is not designed for model consumption)"],
+["Multi-agent systems","when it helps (parallelisable research, context isolation where a sub-agent works in a clean context and returns a short summary, distinct specialist skills); when it hurts (token cost multiplies, coordination bugs, compounding errors, harder debugging; many failures come from coordination rather than model capability); patterns (supervisor or orchestrator-workers, hand-off between agents, sequential pipeline, critic or reviewer, parallel specialists with an aggregator, hierarchical teams); communication (shared state vs message passing; keep inter-agent messages short); CrewAI concepts (agents with role, goal and backstory; tasks with description and expected output; crews; sequential vs hierarchical process (hierarchical needs a manager LLM or custom manager agent; in sequential mode one task's output becomes the next task's context, customisable via the context parameter); Flows for event-driven orchestration, awareness); agent-to-agent protocols (emerging, know they exist); evaluation (compare against a single-agent or fixed-workflow baseline on quality, cost and latency; multi-agent must earn its complexity)"],
+["Agentic RAG and memory","retrieval as a tool (the agent decides when and what to retrieve); iterative retrieval and query planning for multi-hop questions; comparison with your fixed R09 pipeline; memory stores (conversation summaries and a user-profile store) with write policies, forgetting and privacy"],
+["Reliability and safety for agents","budgets (steps, tokens, dollars, wall-clock; a kill-switch; on budget exhaustion return a partial result and an explanation); loop control (repetition detection for the same tool and arguments, recursion limits, progress checks); reliability (timeouts, idempotent tools, retries with backoff, circuit breakers, fallback models, checkpointing for resume); human control (approve, edit or reject risky actions before they run; clarification questions when a request is ambiguous); security (indirect prompt injection through tool results, excessive agency where an agent with broad permissions acts for a limited user, data exfiltration through tool arguments, least-privilege credentials per tool, audit logs of every action); reference: OWASP Top 10 for LLM Applications, especially excessive agency"],
+["Evaluating agents","task benchmark (30 to 50 tasks with programmatic checks, such as the final answer contains the correct number or the database was not modified, including impossible, ambiguous and adversarial tasks); metrics (task success rate, steps, tool-call accuracy, redundant calls, error recovery, cost, latency, safety violations); stochasticity (run each task 3 to 5 times and report success rates with confidence intervals; pass^k, which requires success on all k runs, measures reliability and is much stricter than pass@k); determinism for CI (scripted fake LLM, recorded responses and tool outputs for record/replay, temperature 0 for live runs); diagnosis (read traces and build a failure taxonomy: wrong tool, bad arguments, premature stop, loops, ignored result, injection compliance); baselines (a fixed workflow and a single call)"],
+["Observability preview","structured per-run traces written as JSONL now (spans for each LLM and tool call, run IDs, inputs and outputs with redaction); hosted tracing tools and full dashboards come in R13"],
+["LangGraph","state as a typed schema with reducers such as add_messages; nodes as plain functions; edges, START and END; compile(), invoke and stream; persistence (in-memory, SQLite or Postgres checkpointers, with thread_id); human input pauses and resume with Command; time travel; subgraphs; Send for parallel map-reduce; retry policies; recursion limits; a long-term store"]
+],
+R11:[
+["Docker (advanced) and Compose","image design (multi-stage builds, BuildKit cache mounts, .dockerignore, layer order, python:3.12-slim bases, distroless awareness, pinned tags or digests); Python in Docker (uv sync --frozen --no-dev, PYTHONUNBUFFERED, CPU-only PyTorch for ML images; whether model weights are baked in, mounted or downloaded at start, a cold-start trade-off); runtime hardening (non-root USER with a fixed UID, read-only root filesystem, dropped capabilities, resource limits, --init); lifecycle (SIGTERM, then SIGKILL after a grace period; HEALTHCHECK and Compose healthchecks; restart policies; readiness that checks real dependencies); secrets (never COPY .env or pass secrets as build args or ENV; BuildKit secret mounts; runtime secrets in env files with strict permissions or a secrets manager); tags and registries (immutable git-SHA tags, avoid deploying latest, digest pinning); supply chain (Trivy and Docker Scout scanning, SBOM awareness, minimal images, dependency audits); networking (user-defined and internal networks, container DNS; bind to 127.0.0.1 or don't publish; never publish Postgres or Redis to the internet); Compose (production file vs development override, profiles, depends_on with health conditions, env files, docker compose watch for development, single-host limits); logging (log drivers and rotation with max-size and max-file); awareness of multi-arch images with buildx, Kubernetes as the next step, dev containers"],
+["Redis and background jobs","Redis basics (strings, hashes, lists, sets, sorted sets, streams; TTLs; atomic operations; persistence with RDB and AOF; maxmemory and eviction; never expose publicly, use passwords and ACLs; Valkey as a Redis-compatible fork); caching (cache-aside with TTL and invalidation; cache expensive embedding and LLM calls with exact-match keys; semantic caching is awareness); rate limiting (fixed window, sliding window, token bucket; return 429 with Retry-After); other uses (idempotency-key store, sessions, pub/sub for fan-out, simple locks with caveats); background jobs (long LLM, agent, ingestion and embedding tasks outlast HTTP timeouts, so return an accepted response with a job ID and let clients poll or stream status); Celery (broker, workers, result backend, delay and apply_async, retries with exponential backoff and jitter, acks_late, time limits, routing queues, prefork memory cost so use low concurrency on small machines, beat for schedules, Flower for monitoring); delivery reliability (usually at-least-once, so tasks must be idempotent; dead-letter handling; poison messages; cancellation; backpressure; a job-status table in Postgres); eviction warning (an LRU policy can silently drop queued tasks, so use separate Redis instances: noeviction for the broker and allkeys-lru for the cache); alternatives (RQ, arq, Dramatiq, Postgres-based queues, durable execution engines; FastAPI BackgroundTasks runs in-process only); AI specifics (load the model once per worker process, cap concurrency to RAM, enforce per-job budgets, store results and usage per job)"],
+["CI/CD with GitHub Actions","anatomy (events, jobs, steps, runners, matrix builds, caching including the uv cache, artifacts, reusable workflows, composite actions, concurrency that cancels superseded runs, path filters); services (Postgres and Redis containers for integration tests); security (least-privilege permissions with default read; Dependabot for actions and dependencies; environments with required reviewers; secrets vs variables; never interpolate untrusted input such as PR titles or branch names into shell commands; the danger of pull_request_target; short-lived OIDC tokens instead of stored cloud credentials); pipeline stages (lint with ruff, types with mypy, unit tests, integration tests, security scans with pip-audit, bandit, Trivy and secret scanning, build, image scan, push, deploy to staging, smoke test, approval, production); deployment strategies (rolling, blue/green, canary, feature flags as awareness); migrations in CD (run Alembic before the new version takes traffic; use backward-compatible migrations so version N and N+1 can run together); release hygiene (semantic versions, tags, changelogs, immutable image tags); LLM evaluation in CI (offline regression on recorded outputs, pinned model and prompt versions, no live LLM calls in CI, optional nightly live evaluation with a hard budget cap)"],
+["Cloud fundamentals (AWS and GCP)","free tiers and credits (AWS: $100 sign-up credits for accounts created after July 15, 2025, with up to $100 more from activities; the Free plan ends after 6 months or when credits run out; GCP: $300 Free Trial credit valid for 90 days, after which the account closes unless you upgrade, and its resources stop, with a 30-day grace period before they are deleted; the GCP Free plan includes Secret Manager and one e2-micro VM; budgets and alerts only notify, they don't cap spending; confirm on the pricing pages); foundations (shared responsibility, regions and zones, Mumbai regions on both AWS and GCP for India, latency and data residency); identity (users, roles, policies, least privilege, MFA on the root or owner account, never using the root account day to day); compute models (VMs; container services such as Cloud Run, App Runner or ECS Fargate (Cloud Run is the simplest for hands-on work; choose AWS if most target postings list AWS); functions; Kubernetes as awareness); storage (object, block and file; public bucket risks); networking (VPC, subnets, firewall rules and security groups, never open SSH to 0.0.0.0/0 casually, NAT, load balancers, DNS, TLS, CDN awareness); managed services (managed Postgres such as RDS or Cloud SQL, convenient but not free; secrets managers; registries; queues; logging and monitoring); cost discipline (budgets and alerts first; labels and tags; a checklist of lingering costs such as unattached disks, static IPs, NAT gateways, load balancers, snapshots and forgotten VMs; teardown after every experiment); infrastructure as code (Terraform providers, resources, remote state (it may contain secrets, so store it remotely), plan, apply, destroy, modules; CloudFormation and CDK as awareness); service mapping (VMs: EC2 or Compute Engine; object storage: S3 or Cloud Storage; registry: ECR or Artifact Registry; managed Postgres: RDS or Cloud SQL; secrets: Secrets Manager or Secret Manager; logs: CloudWatch or Cloud Logging; queues: SQS or Pub/Sub; cache: ElastiCache or Memorystore; CI identity: IAM OIDC role or Workload Identity Federation); GitHub Actions OIDC (short-lived tokens; id-token: write only lets a workflow request a token, it grants no resource permission; define trust conditions on the cloud side; on GCP, google-github-actions/auth exchanges the GitHub token for a Google Cloud token through Workload Identity Federation)"],
+["Server (VPS) deployment","provisioning a small VM (check free tiers and student credits, including GitHub Student Developer Pack offers and Oracle's always-free ARM instances where available, and verify current terms); SSH-key login with a non-root sudo user; hardening (disable password and root SSH login, ufw allowing only 22, 80 and 443, fail2ban, unattended security updates, time sync); reverse proxy (Caddy with automatic HTTPS through Let's Encrypt, which needs ports 80 and 443 open and a DNS A record; Nginx and Traefik as alternatives; security headers; access logs); deploy mechanics (production Compose file, image tags from CI, a restricted deploy user and key, pull and restart, health-gated rollout); secrets (env file with 600 permissions kept out of Git; rotation procedure); backups (nightly pg_dump with an off-box copy, and test restores, because an untested backup is not a backup; RPO and RTO vocabulary); domains (free or student-offer domains, or a subdomain you own)"],
+["Observability and operations","structured JSON logs with request and job IDs; metrics thinking (RED: rate, errors, duration; USE: utilisation, saturation, errors); error tracking with Sentry (release tagging, PII scrubbing; check the current free plan); uptime monitoring"],
+["Security and reliability in deployment","secrets in a manager or locked-down env files, with secret scanning (Git hosting features, gitleaks); least-privilege service accounts; no database or Redis ports exposed; HTTPS everywhere; strict CORS; spending limits and alerts against wallet-drain attacks; dependency and image scanning; encrypted backups; a written incident and rollback path"]
+],
+R12:[
+["GPU and Linux fundamentals for AI","free GPU options (Kaggle and Colab checked against current sources in a later pass; Lightning AI's figure matches one 2026 comparison but is not checked on its own site; all of these change, so confirm before planning: Kaggle's weekly quota of about 30 hours with one P100 or two T4 GPUs with one P100 or two T4 GPUs and sessions capped at 12 hours; Colab's free GPU access without guaranteed hardware or limits; Lightning AI's small monthly credit, about 22 T4 hours, with terms to check); hardware (GPUs have thousands of parallel cores and tensor cores; VRAM is fast but small, system RAM is slower but larger; memory bandwidth vs compute); why serving is bandwidth-bound (token-by-token decoding streams the weights for every generated token, so bandwidth matters more than raw compute; a server CPU moves roughly 50 to 100 GB/s from RAM, and one GPU benchmark moved 480 GB/s); precision formats (fp32, tf32, fp16, bf16 which T4-class GPUs don't support, int8, fp8 on the newest GPUs, 4-bit such as NF4, GPTQ, AWQ and GGUF K-quants); VRAM budget (inference = weights + KV cache + activations; full fine-tuning with Adam needs roughly 16+ bytes per parameter, so a 3B model needs on the order of 48 GB; QLoRA keeps the base model small); CUDA stack (driver, CUDA runtime, cuDNN; PyTorch wheels bundle the runtime; typical errors are version mismatch and out-of-memory); GPU tools (nvidia-smi, nvtop, torch.cuda.memory_allocated()); Linux for inference servers (systemd services, tmux and nohup for long runs, cgroups and ulimit, the OOM killer, swap, disk speed for loading weights); containers with GPUs (NVIDIA Container Toolkit, --gpus all, matching driver and CUDA versions); scale-out awareness (DDP, FSDP and DeepSpeed, tensor and pipeline parallelism); GPU cost discipline (free notebooks first; for paid rentals set time limits, checkpoint often, shut down instances, check current prices)"],
+["Quantization","why (smaller memory, less bandwidth per token, often faster); methods (post-training quantization; quantization-aware training as awareness; GGUF with K-quants such as Q4_K_M, Q5_K_M and Q8_0; GPTQ; AWQ; bitsandbytes 8-bit and NF4 for QLoRA; FP8; dynamic int8 on CPU); trade-offs (quality loss grows as bits fall and is worse for small models; KV-cache quantization trades memory for accuracy); measurement (memory, tokens per second, perplexity, and above all your task metric on your golden set, because leaderboard scores don't transfer); size estimate (bytes about parameters x bits / 8, plus overhead, using the R08 helper)"],
+["Fine-tuning","when to fine-tune (consistent format or style; a narrow task where a small model can replace a large one for cost and latency; on-device or private deployment; domain behaviour; not for adding facts reliably, which is RAG's job; not before prompting, few-shot examples, structured outputs and RAG have been measured); data (chat-template examples with system, user and assistant turns; quality beats quantity, with hundreds to a few thousand good examples for a narrow task; synthetic data with ground truth; leakage control with separate templates and splits); LoRA (freeze the base weights and learn low-rank updates, W' = W + (alpha/r)BA; knobs are rank r, alpha, dropout and target modules such as attention and MLP projections; adapters are small and can be merged into the base); QLoRA (LoRA on a 4-bit NF4 base with paged optimisers; reported to match 16-bit fine-tuning quality while cutting memory by more than 90%); feasibility (a 7B model can be LoRA-tuned on a free 16 GB T4; an 8B model at 4-bit needs roughly 15 GB of VRAM in one popular recipe, so it is tight); typical settings (rank 16, alpha 16, all attention and MLP projection layers, learning rate around 2e-4, 1 to 3 epochs, small batches with gradient accumulation, warmup and a cosine schedule); tooling (Hugging Face Transformers, PEFT, TRL for supervised fine-tuning, bitsandbytes; Unsloth for faster single-GPU training; Axolotl and LLaMA-Factory as alternatives); failure modes (overfitting to templates, catastrophic forgetting, a chat-template mismatch between training and inference, degraded safety or refusal behaviour); beyond SFT as awareness (DPO and ORPO, reinforcement learning with verifiable rewards such as GRPO, continued pretraining, full fine-tuning, fine-tuning embedding and reranker models); after training (held-out and out-of-distribution evaluation against baselines, an injection and safety regression suite, merging the adapter, export, and a model card with data, hyperparameters, limits and licences, since a fine-tune inherits the base model's licence)"],
+["Inference serving","vLLM (PagedAttention for KV-cache memory, continuous batching, chunked prefill, prefix caching; many quantization schemes; an OpenAI-compatible server; NVIDIA and AMD GPUs and x86 or ARM CPUs; installed with uv pip install vllm); engines (Ollama for easy single-user use with llama.cpp inside; llama.cpp server for lightweight, CPU-friendly GGUF serving; vLLM for GPU throughput; Hugging Face TGI, SGLang and TensorRT-LLM as awareness, checking which are actively maintained); latency vocabulary (time to first token, inter-token latency, tokens per second per request and in aggregate, queue time, the throughput vs latency trade-off); batching (static vs continuous; past a point, throughput flattens while tail latency rises, and an endpoint can keep returning 200 OK while latency becomes unusable); KV cache (memory per token is about 2 x layers x kv_heads x head_dim x bytes; context length times concurrency is what exhausts VRAM, so cap max_model_len and concurrency); optimisations (prefix caching for shared system prompts, quantized KV cache; speculative decoding and multi-LoRA serving as awareness); protection (max_tokens and input-size limits, per-key rate limits, queue limits with 429 or 503 and Retry-After, timeouts and cancellation, authentication, never expose a raw inference port); operations (health checks that confirm the model is loaded, cold-start time as weights size divided by disk speed, canary routing for new adapters, fallback to a hosted API, autoscaling on queue depth); observability (tokens in and out, TTFT, queue depth, GPU utilisation and memory, cost per million tokens)"],
+["AI deployment decisions and economics","API vs self-host (volume, latency needs, privacy and data-residency rules, customisation, quality gap, operations burden, vendor lock-in); break-even (cost per 1M tokens = GPU price per hour divided by (tokens per second x 3600), times 1,000,000; utilisation dominates, because an idle GPU still costs money; compare with API prices at your expected traffic, checking current prices); cheaper levers first (a smaller model, prompt caching, response caching, shorter prompts, batching, cascades that escalate only when validation fails); deployment patterns (Ollama locally, a llama.cpp CPU server for low traffic, a vLLM GPU server, serverless GPUs and managed endpoints as awareness with cold starts and per-second billing, on-device as awareness); artifacts (model registry and versioning on Hugging Face Hub private repos or MLflow, checksums, pinned container digests, reproducible training notebooks); model supply chain (prefer safetensors over pickle; treat trust_remote_code=True as running unreviewed code; verify licences and checksums); compliance awareness (base model and dataset licence terms; India's data-protection law for personal data, at awareness level)"]
+],
+R13:[
+["Evaluation at scale","product evals vs benchmarks (public benchmarks measure general ability and can be contaminated; decisions need task-specific evals on your data); datasets (hand-built golden sets plus synthetic and production-derived cases; versioned files with metadata, splits and categories such as easy, hard, adversarial, unanswerable and multilingual; privacy review before using real traffic); scorers (programmatic checks such as exact match, JSON validity, field F1, SQL execution accuracy and retrieval recall; reference-based metrics; LLM-as-judge; human review); judge calibration (compare the judge with 30 to 50 human labels using agreement and Cohen's kappa; test position bias by swapping answer order, verbosity bias, and self-preference by using a judge from a different model family than the generator); statistics (bootstrap confidence intervals, paired comparisons on the same examples, run-to-run noise, sample size and minimum detectable effect, caution with many comparisons); regression practice (every production failure becomes a test case; CI gates with thresholds and baselines; a diff report on every pull request); offline vs online (offline golden sets in CI; online sampled production traces scored by judges, plus user feedback; controlled rollouts with shadow, canary and A/B); system-level evals (RAG, agent success rate and pass^k with trajectories, extraction, fine-tunes, text-to-SQL execution accuracy); tools (Langfuse datasets and experiments, promptfoo, Ragas and DeepEval, Inspect AI and lm-evaluation-harness as awareness; understand each metric's computation before trusting it)"],
+["Observability","current tooling (Langfuse, an open-source platform for tracing, monitoring, datasets, experiments, evaluation, prompt management and annotation queues, built on OpenTelemetry to reduce lock-in; the v5 Python SDK needs a v4 Langfuse server, so pin versions and read the compatibility table; langfuse-lite as a beta local emulator that supports tracing, scores, datasets and experiment runs, but not prompt management or evaluators running inside it; OpenTelemetry GenAI semantic conventions, still in Development status, covering inference, embedding, retrieval, memory and tool-execution spans and token-usage histograms); three signals (logs, metrics and traces, with a root span per request and child spans for retrieval, reranking, each LLM call and each tool call); what to capture (pseudonymous request, session and user IDs; prompt and model versions; token counts including cached tokens; latency per stage, with TTFT for streaming; cost; error classes; retrieval scores; tool names and outcomes); privacy by default (no raw prompts or documents in telemetry unless explicitly enabled and redacted; short retention; access control on trace data); metrics and dashboards (RED metrics, p50, p95 and p99 per stage, cost per request, user and feature, cache-hit rates, queue depth, refusal and abstention rates, thumbs ratio); online quality (sample a small share of traffic for automated scoring); drift (input distribution such as embedding clusters, topic mix and PSI; retrieval-score distribution; output length and refusal-rate shifts); alerts and SLOs (symptom-based alerts for spend anomaly, error spike, latency-SLO breach, queue backlog and online-eval drop; SLI, SLO and error-budget vocabulary); debugging (replay from traces, session views, comparing a failing trace with a passing one)"],
+["Guardrails and AI security","risk lists (the 2025 OWASP Top 10 for LLM Applications, starting with prompt injection, sensitive information disclosure, supply chain, data and model poisoning, improper output handling, excessive agency and system prompt leakage; the October 2026 revision (published 21 October 2026, per the Cloud Security Alliance summary) keeps prompt injection first, sensitive information disclosure second, moves excessive agency up to third and unbounded consumption up to sixth; a system prompt is neither a secret nor a security control, so keep secrets and authorisation logic out of prompts); threat modelling (assets, actors, entry points and trust boundaries on a data-flow diagram; the lethal trifecta of private data, untrusted content and a way to send data out, where you remove at least one leg); layered defence (input checks, prompt structure with data and instruction separation, least-privilege tools, output validation and sanitisation, human approval for risky actions, rate limits and spend caps, monitoring and alerts); guardrail tooling (provider moderation endpoints, NeMo Guardrails, Guardrails AI, LLM Guard, safety classifiers such as Llama Guard, checking maintenance status; schema validation and policy code are often the most reliable); PII and secrets (detection and redaction with tools such as Microsoft Presidio, secret scanning, retention and deletion, no personal data in logs); specific risks (indirect injection through RAG documents and tool results, RAG access-control bypass, poisoned documents or models, embedding and vector store exposure, improper output handling such as XSS, SQL or shell injection, unbounded consumption); red-teaming (your own attack suites and tools such as promptfoo, garak and PyRIT as awareness; classify findings by category, fix, re-test, and keep them as regression tests); governance (India's DPDP Act for consent, purpose limitation and deletion; model cards; provider retention terms; the EU AI Act's risk tiers as awareness); incident response (kill switch, rollback of prompt, model or config, evidence preservation, user notification, blameless post-mortem)"],
+["LLMOps and MLOps","versioning (code in Git; prompts in a registry; models and adapters in the Hub or a registry; datasets by hash or versioned store; configs; vector-index versions; embedding-model versions); release process (eval gate, staging, shadow mode where the new version runs silently, canary on a small share of traffic, full rollout, automatic rollback on metric breach); model or provider upgrade checklist (pin the new ID, run the full eval suite, compare quality, cost and latency, check refusal and format behaviour, canary, keep the previous version warm, then retire the old one); cost governance, FinOps (per-feature and per-user attribution, budgets and alerts, caching, cascade routing, batch APIs for offline work, provider rate-limit management); data flywheel (feedback, triage, curation with privacy checks, new eval cases, improved prompts or fine-tunes, re-evaluation); automation (scheduled nightly sampled evals, drift reports, re-indexing and backups; orchestration awareness with Airflow or Prefect); experiment tracking (MLflow, Weights & Biases or Langfuse experiments, with every result tied to code, data and config versions); process (PR templates that include eval results, ADRs for design decisions, change logs, on-call basics, runbooks, post-incident reviews)"],
+["Production AI system design","a nine-step method. 1 Clarify (users, traffic, latency and accuracy targets, safety and privacy needs, budget, failure tolerance). 2 Estimate (queries per second, tokens per request and per day, concurrency as rate times latency by Little's law, index size as vectors x dimensions x 4 bytes plus overhead, cost per request and per month). 3 Architecture (request flow, sync vs async paths, gateway, auth, orchestration, retrieval, model serving, queues and stores). 4 Deep dives (ingestion, retrieval, caching layers: prompt cache, exact response cache, embedding cache, semantic cache and its risks; agents and tools; long-running jobs). 5 Reliability (timeouts, retries, fallbacks across models and providers, circuit breakers, graceful degradation such as search results only when the model is down, idempotency). 6 Scale (stateless services, queue-depth autoscaling, sharded indexes, multi-tenant isolation). 7 Safety and privacy (access control, injection defences, retention, audit logs). 8 Quality and operations (evals, tracing, alerts, rollout and rollback). 9 Trade-offs (what you chose, what you gave up, what you'd revisit). Practice designs: an enterprise RAG assistant with per-user permissions, a support agent with approvals, large-scale document processing, natural-language analytics over a warehouse, and a code assistant; worked example (illustrative numbers to replace with your own): 10,000 users x 5 questions = 50,000 queries/day, about 0.58 average QPS, about 2.9 at a 5x peak, about 17 in-flight requests at 6 s latency (Little's law), and about 150M input and 25M output tokens/day at 3,000 and 500 tokens per query"]
+]
+};
+const CHECKLISTS = {
+R01:["WSL2, VS Code, Git and uv set up; SSH key added to GitHub","Bandit levels 0 to 10 complete","A Bash script with set -euo pipefail, arguments and trap; ShellCheck clean","Explain names vs objects, mutability, generators, decorators and context managers","Design a small class hierarchy and justify composition vs inheritance","Typed, tested code with fixtures and parametrization at 80%+ coverage","Package a CLI with pyproject.toml and install it with uv tool install","45 DSA problems logged with patterns","Resolve a merge conflict, do an interactive rebase, recover a commit via reflog","Open and merge a PR on your own repo with CI passing","Zero secrets in commit history","Both R01 projects (Log Analyzer CLI, Resilient API Client) on GitHub with READMEs"],
+R02:["Explain the URL-to-page journey in under 2 minutes, with all layers","Annotate a curl -v output line by line","Bandit 0 to 10 done; ~/.ssh/config alias and a working SSH tunnel","NetProbe's HTTP timing within a reasonable margin of curl's","Dockerfile that builds fast on rebuilds, runs as non-root and contains no secrets","Explain volumes vs bind mounts with a demonstration","Explain the event loop and write an async fetch with timeout and error handling","A TypeScript app with strict mode and Zod-validated responses","Reproduce and fix a CORS error","Token-stream demo working","About 20 tree, BFS and DFS problems logged","NetProbe and NetDash on GitHub with CI, tests and READMEs"],
+R03:["Explain what blocks the event loop, with a measured demonstration","Write a Pydantic model with validators and show its JSON Schema","Build layered FastAPI code with dependency-injected sessions and overrides in tests","Migrations applied and rolled back with Alembic; one safe NOT NULL migration done","Window functions, CTEs and percentile_cont queries solved without notes","Index lab done, with an EXPLAIN ANALYZE before-and-after table in the README","Reproduce and fix a lost update using locking or isolation","BOLA test and SQL-injection test both in the suite","API keys stored hashed; JWT expiry enforced","About 25 DSA and 30 SQL problems logged","NetDash v2 and DocVault on GitHub with Compose, CI, tests and READMEs"],
+R04:["Predict broadcasting results on paper for 10 shape puzzles","Write a stable softmax and a vectorised top-k cosine search","Implement gradient descent for linear regression with a gradient check","Explain p-values, confidence intervals, power and p-hacking, and show p-hacking in a simulation","Bootstrap a confidence interval for the difference between two sets of results","Reduce a DataFrame's memory with dtypes and categories; process a large file in chunks or with DuckDB","Explain why a merge multiplied rows, and fix it with validate=","Run an EDA that includes missingness, outlier, leakage and confounder checks","SQL and pandas produce identical KPIs, enforced by a test","About 20 DSA and 15 SQL problems logged","Orders Analytics Pipeline and the Insights Engine on GitHub with tests, CI and READMEs"],
+R05:["A written prediction-time definition and feature availability table for Project 1","All preprocessing inside a Pipeline; no fitted transform sees test data","Reproduce and fix three leakage cases, including the label-availability one","Choose CV strategies correctly for time-ordered and grouped data, with a stated reason","Report PR-AUC with a confidence interval, plus a cost-based threshold with stated assumptions","Reliability curve plotted; calibration applied and compared","Error analysis by segment and permutation importance documented","Model card and metadata JSON saved next to the artifact","FastAPI service with schema validation, startup loading, prediction logging and readiness checks","Golden-prediction and contract tests green; drift report generated on shifted synthetic data","About 20 DSA and 10 SQL problems logged","Late-Delivery Risk Predictor and Risk Scoring Service on GitHub with CI, tests and READMEs"],
+R06:["Derive and implement backprop for an MLP by hand; MiniGrad matches PyTorch within tolerance","A correct train and validate loop with scheduler, clipping and resumable checkpoints","Explain train() vs eval(), no_grad, zero_grad and why","Explain why CrossEntropyLoss takes raw logits, not softmax output","Diagnose all five injected bugs in the debugging-ladder lab","Compute conv output shapes and parameter counts by hand","Compare baseline, scratch CNN and transfer learning with confidence intervals and ablations","Error gallery with written diagnoses, and a robustness check","Preprocessing-parity, split-integrity, overfit-one-batch and API tests all green","Serve the model in a CPU-only container with upload validation and a latency table","About 20 DSA and 5 SQL problems logged","Resume v1 drafted and 4 to 6 repos pinned","MiniGrad and EuroSAT Land-Use Classifier on GitHub with CI, tests and READMEs"],
+R07:["Train a BPE tokenizer from scratch and compare it with a production tokenizer","Quantify token cost differences across languages and explain the consequences","Write scaled dot-product attention with masks and state every tensor shape","Mini-GPT passes the causal-mask leakage test and attention parity test","Mini-GPT trains on CPU, generates text, and has an ablation table","Estimate model memory from parameter count and precision","Fine-tune a transformer classifier with 3 seeds and report mean and std against TF-IDF and frozen-embedding baselines","Error analysis, calibration, and a romanised-input robustness check documented","Quantized model measured for accuracy vs latency","Served with length guards, a reject threshold, tests, and no raw-text logging","About 20 DSA and 5 SQL problems logged","MiniGPT and Multilingual Intent Classifier on GitHub with CI, tests, model cards and READMEs"],
+R08:["Stream from at least two providers and from a local Ollama model through one interface","Estimate model memory and cost before running anything","Keep a scored prompt-iteration table (v1 to v4) with a regression test set","A ContextBuilder with a token budget and unit tests","Reproduce the effect of distractor context and of fact position","Get validated structured output with business-rule checks and a repair loop","LLMKit contract tests pass for every adapter; CI runs offline","Simulate 429, 5xx and timeouts and verify retries, fallback and budget guard","Measure injection attack success before and after defences","Evaluation harness compares models x prompts with bootstrap confidence intervals, cost and latency","DocExtract service flags uncertain results for review and stores usage records","About 20 DSA and 5 SQL problems logged; one mock interview done","LLMKit and DocExtract on GitHub with CI, tests and READMEs"],
+R09:["Golden set (80+ questions with categories and section-level labels) built","Naive RAG and closed-book baselines measured","Ablation table with confidence intervals showing which changes actually helped","ANN recall measured against exact search; ef_search trade-off plotted","Hybrid (RRF) and cross-encoder reranking implemented and compared","Citation verifier catches fabricated citations; abstention works on unanswerable questions","Access-control and injection tests green","Idempotent, incremental ingestion with the embedding-model version recorded in the index","CI regression gate on recorded outputs; Compose stack runs end to end","Failure taxonomy of at least 20 real failures written up","SchemaRAG beats or matches the whole-schema baseline on execution accuracy at lower token cost, with the read-only role proven in tests","About 40 DSA and 10 SQL problems logged; weekly design mocks started","DocsRAG and SchemaRAG on GitHub with CI, tests and READMEs"],
+R10:["Hand-write a tool-calling loop with budgets, loop detection and approval gates, and explain every line","Return one result per tool call, together, and handle truncated and failed calls","Benchmark of 30 to 40 tasks with programmatic checks; results with confidence intervals and pass^k","Replay a recorded trace deterministically in CI","Measure injection attack success through tool outputs before and after defences","Compare a LangChain create_agent build with your hand-built agent","LangGraph: reducers, conditional edges, Postgres checkpointing, interrupt and resume","MCP server with tools, a resource and a prompt, tested through the Inspector and a client session","A poisoned-tool-description test and mitigations documented","DataPilot Agent evaluated against the R09 pipeline and a freer agent, with a written conclusion","Multi-agent comparison with a decision memo","About 35 DSA and 5 SQL problems logged; weekly mocks done; applications continuing","AgentKit, DataPilot Agent and Multi-Agent Research Brief on GitHub with CI, tests and READMEs"],
+R11:["Multi-stage, non-root image with a healthcheck; size and scan results before and after","Demonstrate graceful shutdown behaviour for requests and Celery tasks","Separate Redis instances for broker (noeviction) and cache (LRU); demonstrate why","Celery tasks idempotent; redelivery after a killed worker shown","LLM endpoints protected by authentication, rate limits and a daily spend cap","CI runs lint, types, tests with service containers, dependency audit and an image scan","Actions pinned by SHA, least-privilege permissions, and an injection example fixed","CD deploys with approval, runs a smoke test, and rolls back automatically on failure","Expand/contract migration tested with two app versions running","Server hardened; database and Redis ports verified closed from outside","HTTPS working through Caddy (or the local rehearsal equivalent)","Backup restored in a timed drill","Budget alerts created before deploying to the cloud; teardown tested","Cloud deploy uses OIDC with trust conditions; no key files anywhere","Canary and one-command rollback demonstrated; max-instances cap set","Runbooks and cost tables written for both tracks","About 12 DSA problems per week and weekly mocks kept up; applications continuing","DataPilot Production Stack and Cloud Run Deployment on GitHub with CI/CD, tests, runbooks and READMEs"],
+R12:["Estimate memory for inference, full fine-tuning and QLoRA, and verify one estimate by measurement","Explain why decoding is bandwidth-bound, with numbers","Quantize a model to several GGUF levels and report size, speed, perplexity and task accuracy","A leakage-safe dataset with a golden set and an OOD set, enforced by tests","A QLoRA run with ablations and a learning curve","Base vs hosted vs fine-tuned comparison with confidence intervals and an OOD gap","Safety and injection regression checked after fine-tuning","Merged and exported model with a template parity test in Ollama","Cascade analysis showing local share, accuracy and cost","vLLM served from a notebook through your OpenAI-compatible adapter","Benchmark with an overload test and gateway protections","KV-cache and cost calculators plus a written recommendation memo","About 12 DSA problems per week and weekly mocks kept up; applications continuing","DocExtract-FT and the Serving Benchmark and Capacity Planner on GitHub with tests, model card and READMEs"],
+R13:["Golden sets with categories for at least three systems, versioned and hashed","Judge calibrated against human labels, with agreement and bias tests reported","Every comparison reports a confidence interval; one run-to-run variance study done","A bad change blocked by the CI gate, with the report on the pull request","Traces for every request with prompt, model and index versions, cost and latency, and no raw content by default","Dashboards and three alerts tested with synthetic incidents","Threat model with data-flow diagram and the lethal-trifecta analysis","OWASP mapping table where each risk has a control and a passing test","PII redaction measured for false positives and negatives; policy engine denies what it should","Kill switch, spend caps and rate limits proven by tests","A canary with automatic rollback, plus a recorded rollback drill and restore drill","Game day run, with a written post-mortem","Capacity and cost estimates for six practice designs written and reviewed","Capstone acceptance criteria all met and recorded in the repo","Demo video or GIF, case study, resume bullets and pinned portfolio repos done","EvalHub, ProdKit and the Capstone on GitHub with CI, tests and READMEs"]
+};
+const STEP_BLOCKS = {s01:[0,1,2,10],s22:[0,1,2,3,4,5,6,7,8,9],s02:[3],s03:[4],s04:[5],s05:[6],s06:[7],s07:[8],s08:[9],s09:[0],s10:[1],s11:[2],s12:[3],s13:[4],s14:[0],s15:[1,2],s16:[3],s17:[4,5,6],s18:[0,1,7,8],s19:[2],s20:[3,6],s21:[4,5],s23:[0,1,2,3,4,7,8],s24:[5,6],s25:[0,1,2,8],s26:[3,4],s27:[5,6,7,9],s28:[0],s29:[1],s30:[8],s31:[2],s32:[3,5],s33:[4],s34:[4,7],s35:[0],s36:[1],s37:[2,3,4,5],s38:[6,7,8],s39:[1],s40:[2],s41:[9],s42:[3],s43:[0,5,6,7,8],s44:[4],s45:[0],s46:[1],s47:[2],s48:[3,4,5,6],s49:[0],s50:[1,2],s51:[3,4],s52:[0],s53:[1],s54:[2],s55:[3],s56:[4]};
+const TOTAL = PHASES.reduce((s,p)=>s+p.steps.length,0);
+const KEY = "ai-engineer-map-done";
+let done = new Set();
+let filter = "all";
+
+try{ const raw = localStorage.getItem(KEY); if(raw) done = new Set(JSON.parse(raw)); }catch(e){}
+
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify([...done])); }catch(e){} }
+
+const nav = document.getElementById("nav");
+const host = document.getElementById("phases");
+let n = 0;
+
+PHASES.forEach(p=>{
+  const a = document.createElement("a");
+  a.href = "#/phase/"+p.id; a.textContent = p.id;
+  nav.appendChild(a);
+
+  const sec = document.createElement("section");
+  sec.className = "phase"; sec.id = p.id;
+  const head = document.createElement("div");
+  head.className = "phase-head";
+  head.innerHTML = `<span class="code">${p.id}</span><h2><a href="#/phase/${p.id}">${p.name}</a></h2><span class="pdone" data-phase="${p.id}"></span>`;
+  sec.appendChild(head);
+
+  const s = document.createElement("p"); s.className="strategy"; s.textContent = p.strategy;
+  sec.appendChild(s);
+
+  const cp = document.createElement("div"); cp.className="checkpoint";
+  cp.innerHTML = `<strong>Checkpoint:</strong> ${p.checkpoint}`;
+  sec.appendChild(cp);
+
+  const ol = document.createElement("ol"); ol.className="steps";
+  p.steps.forEach(([name,tag])=>{
+    n++;
+    const id = "s"+String(n).padStart(2,"0");
+    STEPS.push({id, n, name, tag, phase:p.id});
+    const li = document.createElement("li");
+    li.dataset.tag = tag; li.dataset.id = id;
+    li.innerHTML = `<div class="row">
+      <input type="checkbox" ${done.has(id)?"checked":""} aria-label="Done: ${name}">
+      <span class="num">${String(n).padStart(2,"0")}</span>
+      <a class="name" href="#/step/${id}">${name}</a>
+      <span class="tag t-${tag}">${TAGS[tag]}</span>
+    </div>`;
+    if(done.has(id)) li.classList.add("done");
+    ol.appendChild(li);
+  });
+  sec.appendChild(ol);
+  host.appendChild(sec);
+});
+
+host.addEventListener("change", e=>{
+  if(e.target.type!=="checkbox") return;
+  const li = e.target.closest("li");
+  const id = li.dataset.id;
+  if(e.target.checked){ done.add(id); li.classList.add("done"); }
+  else { done.delete(id); li.classList.remove("done"); }
+  save(); refresh();
+});
+
+function refresh(){
+  const count = done.size;
+  document.getElementById("count").textContent = `${count} of ${TOTAL} done`;
+  document.getElementById("barfill").style.width = (count/TOTAL*100).toFixed(1)+"%";
+  document.querySelector('[role="progressbar"]').setAttribute("aria-valuenow", count);
+  document.querySelectorAll(".pdone").forEach(el=>{
+    const sec = el.closest("section");
+    const total = sec.querySelectorAll("li").length;
+    const d = sec.querySelectorAll("li.done").length;
+    el.textContent = `${d} of ${total} steps`;
+  });
+  applyFilter();
+}
+
+function applyFilter(){
+  document.querySelectorAll("section.phase").forEach(sec=>{
+    let visible = 0;
+    sec.querySelectorAll("li").forEach(li=>{
+      const show = (filter==="all" || li.dataset.tag===filter) && (!hideDone() || !done.has(li.dataset.id)) && matchQ(li.dataset.id);
+      li.classList.toggle("hidden", !show);
+      if(show) visible++;
+    });
+    sec.classList.toggle("hidden", visible===0);
+  });
+}
+
+document.querySelectorAll("button.f").forEach(b=>{
+  b.addEventListener("click", ()=>{
+    filter = b.dataset.tag;
+    document.querySelectorAll("button.f").forEach(x=>x.setAttribute("aria-pressed", x===b?"true":"false"));
+    applyFilter();
+  });
+});
+
+const DV = document.getElementById("detailview");
+const MV = document.getElementById("mapview");
+function esc(s){ return s.replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]); }
+function block(b){
+  const items = b[1] ? b[1].split("; ") : [];
+  const body = items.length
+    ? `<ul>${items.map(i=>`<li>${esc(i)}</li>`).join("")}</ul>`
+    : `<p class="todo">Concept detail for this topic is coming in the next pass.</p>`;
+  return `<div class="block"><h3>${esc(b[0])}</h3>${body}</div>`;
+}
+function showMap(){
+  DV.hidden = true; DV.innerHTML = ""; MV.hidden = false;
+  document.querySelectorAll("ol.steps li").forEach(li=>{
+    const on = done.has(li.dataset.id);
+    li.querySelector("input").checked = on;
+    li.classList.toggle("done", on);
+  });
+}
+function showDetail(html){ DV.innerHTML = html; MV.hidden = true; DV.hidden = false; window.scrollTo(0,0); }
+function showPhase(id){
+  const p = PHASES.find(x=>x.id===id);
+  if(!p) return showMap();
+  const blocks = (BLOCKS[id]||[]).map(block).join("");
+  const links = STEPS.filter(x=>x.phase===id).map(x=>`<li><a href="#/step/${x.id}">${String(x.n).padStart(2,"0")} ${esc(x.name)}</a> <span class="tag t-${x.tag}">${TAGS[x.tag]}</span></li>`).join("");
+  const items = CHECKLISTS[id]||[]; const ckTotal = items.length; const ckOn = items.filter((_,i)=>checks[id+"-"+i]).length; const checkHtml = items.map((c,i)=>`<li><label><input type="checkbox" data-ck="${id}-${i}" ${checks[id+"-"+i]?"checked":""}> <span>${esc(c)}</span></label></li>`).join("");
+  showDetail(`<p class="back"><a href="#/">Back to the map</a></p>
+    <h1>${id}: ${esc(p.name)}</h1>
+    <p class="strategy">${esc(p.strategy)}</p>
+    <div class="checkpoint"><strong>Checkpoint:</strong> ${esc(p.checkpoint)}</div>
+    <h2 class="sub">Concepts to learn</h2>${blocks}
+    <h2 class="sub">Completion checklist</h2><p class="ckcount" id="ckcount">${ckOn} of ${ckTotal} checklist items done</p><ul class="check">${checkHtml}</ul><h2 class="sub">Steps in this phase</h2><ol class="steplinks">${links}</ol>`);
+}
+function showStep(id){
+  const st = STEPS.find(x=>x.id===id);
+  if(!st) return showMap();
+  const p = PHASES.find(x=>x.id===st.phase);
+  const all = BLOCKS[st.phase]||[];
+  const idx = STEP_BLOCKS[id];
+  const blocks = (idx ? idx.map(i=>all[i]).filter(Boolean) : all).map(block).join("");
+  const list = STEPS;
+  const pos = list.indexOf(st);
+  const prev = list[pos-1], next = list[pos+1];
+  showDetail(`<p class="back"><a href="#/phase/${st.phase}">Back to ${st.phase}: ${esc(p.name)}</a></p>
+    <h1>${String(st.n).padStart(2,"0")} ${esc(st.name)}</h1>
+    <p><span class="tag t-${st.tag}">${TAGS[st.tag]}</span> <span class="meta">Phase ${st.phase}</span></p>
+    <label class="donerow"><input type="checkbox" id="stepdone" ${done.has(id)?"checked":""}> Mark this step done</label>
+    <fieldset class="loop5"><legend>Learning loop (tick all five to mark this step done)</legend>${LOOP_LABELS.map((l,i)=>`<label><input type="checkbox" data-loop="${id}:${i}" ${((loopState[id]||[])[i])?"checked":""}> ${l}</label>`).join("")}</fieldset>
+    <h2 class="sub">Concepts to learn</h2>${blocks}
+    <div class="checkpoint"><strong>Phase checkpoint:</strong> ${esc(p.checkpoint)}</div>
+    <nav class="pn">${prev?`<a href="#/step/${prev.id}">Previous: ${esc(prev.name)}</a>`:"<span></span>"}${next?`<a href="#/step/${next.id}">Next: ${esc(next.name)}</a>`:"<span></span>"}</nav>`);
+  document.getElementById("stepdone").addEventListener("change", e=>{
+    if(e.target.checked) done.add(id); else done.delete(id);
+    save(); refresh();
+  });
+}
+function showDashboard(){
+  const WEEKS = {R01:3,R02:2,R03:3,R04:2,R05:2,R06:2,R07:3,R08:3,R09:4,R10:5,R11:3,R12:2,R13:4};
+  const TOT_W = Object.values(WEEKS).reduce((a,b)=>a+b,0);
+  const total = STEPS.length;
+  const doneN = STEPS.filter(s=>done.has(s.id)).length;
+  const ckTotal = Object.values(CHECKLISTS).reduce((a,arr)=>a+arr.length,0);
+  let ckDone = 0;
+  Object.entries(CHECKLISTS).forEach(([ph,arr])=>arr.forEach((_,i)=>{ if(checks[ph+"-"+i]) ckDone++; }));
+  const loopDone = STEPS.filter(s=>{ const a=loopState[s.id]||[]; return a.length===5 && a.every(Boolean); }).length;
+  let remW = 0;
+  const rows = PHASES.map(p=>{
+    const ss = STEPS.filter(s=>s.phase===p.id);
+    const d = ss.filter(s=>done.has(s.id)).length;
+    const arr = CHECKLISTS[p.id]||[];
+    const cd = arr.filter((_,i)=>checks[p.id+"-"+i]).length;
+    if(d<ss.length) remW += WEEKS[p.id];
+    return {p, n:ss.length, d, cn:arr.length, cd, w:WEEKS[p.id]};
+  });
+  const pct = (a,b)=> b ? Math.round(a/b*100) : 0;
+  const next = STEPS.find(s=>!done.has(s.id));
+  const tags = ["E","R","A","O"].map(t=>{ const ss=STEPS.filter(s=>s.tag===t); return {t, n:ss.length, d:ss.filter(s=>done.has(s.id)).length}; });
+  const bar = v=>`<div class="mbar"><span style="width:${v}%"></span></div>`;
+  showDetail(`<p class="back"><a href="#/">Back to the map</a></p>
+    <h1>Progress dashboard</h1>
+    <p class="lede">Built from your ticks on the map, so it updates as you study.</p>
+    <div class="kpis">
+      <div class="kpi"><b>${doneN} / ${total}</b><span>steps done (${pct(doneN,total)}%)</span></div>
+      <div class="kpi"><b>${ckDone} / ${ckTotal}</b><span>checklist items (${pct(ckDone,ckTotal)}%)</span></div>
+      <div class="kpi"><b>${loopDone}</b><span>steps with all five loop actions ticked</span></div>
+      <div class="kpi"><b>${remW} wks</b><span>planned weeks left, of ${TOT_W} in the roadmap</span></div>
+    </div>
+    <h2 class="sub">Timeline</h2>
+    <p class="meta">Each segment is a phase, sized by its planned weeks. The shaded part is how much of that phase you have finished.</p>
+    <div class="tl">${rows.map(r=>`<div style="width:${r.w/TOT_W*100}%" title="${r.p.id} ${esc(r.p.name)}"><i style="width:${pct(r.d,r.n)}%"></i><em>${r.p.id}</em></div>`).join("")}</div>
+    <h2 class="sub">By phase</h2>
+    <table class="dtable"><thead><tr><th>Phase</th><th>Steps</th><th></th><th>Checklist</th><th></th></tr></thead><tbody>
+    ${rows.map(r=>`<tr><td><a href="#/phase/${r.p.id}">${r.p.id} ${esc(r.p.name)}</a></td><td>${r.d}/${r.n}</td><td>${bar(pct(r.d,r.n))}</td><td>${r.cd}/${r.cn}</td><td>${bar(pct(r.cd,r.cn))}</td></tr>`).join("")}
+    </tbody></table>
+    <h2 class="sub">By tag</h2>
+    <table class="dtable"><tbody>${tags.map(r=>`<tr><td><span class="tag t-${r.t}">${TAGS[r.t]}</span></td><td>${r.d}/${r.n}</td><td>${bar(pct(r.d,r.n))}</td></tr>`).join("")}</tbody></table>
+    <h2 class="sub">Next up</h2>
+    <p>${next ? `<a href="#/step/${next.id}">${String(next.n).padStart(2,"0")} ${esc(next.name)}</a> (${next.phase})` : "Every step is done."}</p>${dashDetail()}`);
+}
+function dashDetail(){
+  const WEEKS = {R01:3,R02:2,R03:3,R04:2,R05:2,R06:2,R07:3,R08:3,R09:4,R10:5,R11:3,R12:2,R13:4};
+  const pct = (a,b)=> b ? Math.round(a/b*100) : 0;
+  const bar = v=>`<div class="mbar"><span style="width:${v}%"></span></div>`;
+  let start = 1;
+  const stat = PHASES.map(p=>{
+    const w = WEEKS[p.id]; const from = start; const to = start + w - 1; start += w;
+    const ss = STEPS.filter(s=>s.phase===p.id);
+    const d = ss.filter(s=>done.has(s.id)).length;
+    const arr = CHECKLISTS[p.id]||[];
+    const status = d===0 ? "Not started" : (d===ss.length ? "Complete" : "In progress");
+    const open = ss.filter(s=>!done.has(s.id));
+    const openCk = arr.map((c,i)=>({c,i})).filter(x=>!checks[p.id+"-"+x.i]);
+    return {p, from, to, ss, status, open, openCk};
+  });
+  const loopCount = [0,1,2,3,4].map(i=>STEPS.filter(s=>((loopState[s.id]||[])[i])).length);
+  return `
+    <h2 class="sub">Week-by-week plan</h2>
+    <table class="dtable"><thead><tr><th>Phase</th><th>Roadmap weeks</th><th>Status</th></tr></thead><tbody>
+    ${stat.map(r=>`<tr><td><a href="#/phase/${r.p.id}">${r.p.id} ${esc(r.p.name)}</a></td><td>${r.from}–${r.to}</td><td><span class="st st-${r.status.replace(/\s/g,"")}">${r.status}</span></td></tr>`).join("")}
+    </tbody></table>
+    <h2 class="sub">Learning loop coverage</h2>
+    <p class="meta">How many steps have each loop action ticked.</p>
+    ${LOOP_LABELS.map((l,i)=>`<div class="lrow"><span>${l}</span>${bar(pct(loopCount[i],STEPS.length))}<span>${loopCount[i]}/${STEPS.length}</span></div>`).join("")}
+    <h2 class="sub">Open items by phase</h2>
+    ${stat.map(r=>`<details class="openbox"><summary>${r.p.id} ${esc(r.p.name)}: ${r.open.length} steps and ${r.openCk.length} checklist items open</summary>`
+      + (r.open.length ? `<p class="meta">Steps</p><ul>${r.open.map(s=>`<li><a href="#/step/${s.id}">${String(s.n).padStart(2,"0")} ${esc(s.name)}</a></li>`).join("")}</ul>` : "")
+      + (r.openCk.length ? `<p class="meta">Checklist</p><ul>${r.openCk.map(x=>`<li>${esc(x.c)}</li>`).join("")}</ul>` : "")
+      + `<p class="meta">Checkpoint: ${esc(r.p.checkpoint)}</p></details>`).join("")}
+  `;
+}
+function route(){
+  const h = location.hash;
+  if(h==='#/dashboard') showDashboard();
+  else if(h.startsWith("#/phase/")) showPhase(h.slice(8));
+  else if(h.startsWith("#/step/")) showStep(h.slice(7));
+  else showMap();
+}
+const KEY_CK = "ai-engineer-map-checks";
+const KEY_LOOP = "ai-engineer-map-loop";
+const LOOP_LABELS = ["Read the concept","Minimal example","Break it on purpose","Use it in a project","Explain it aloud"];
+function loadJSON(key){ try{ return JSON.parse(localStorage.getItem(key)||"{}"); }catch(e){ return {}; } }
+function saveJSON(key,obj){ try{ localStorage.setItem(key, JSON.stringify(obj)); }catch(e){} }
+let checks = loadJSON(KEY_CK);
+let loopState = loadJSON(KEY_LOOP);
+function hideDone(){ const c=document.getElementById("hidedone"); return !!(c && c.checked); }
+function stepText(id){
+  const st = STEPS.find(x=>x.id===id); if(!st) return "";
+  const all = BLOCKS[st.phase]||[]; const idx = STEP_BLOCKS[id];
+  const blocks = idx ? idx.map(i=>all[i]).filter(Boolean) : all;
+  return (st.name+" "+blocks.map(b=>b[0]+" "+b[1]).join(" ")).toLowerCase();
+}
+function matchQ(id){ const q=((document.getElementById("q")||{}).value||"").trim().toLowerCase(); return !q || stepText(id).indexOf(q)>=0; }
+DV.addEventListener("change", e=>{
+  const t = e.target;
+  if(t.matches("input[data-ck]")){
+    checks[t.dataset.ck] = t.checked; saveJSON(KEY_CK, checks);
+    const boxes = DV.querySelectorAll("input[data-ck]");
+    const on = Array.prototype.filter.call(boxes, b=>b.checked).length;
+    const c = document.getElementById("ckcount");
+    if(c) c.textContent = on+" of "+boxes.length+" checklist items done";
+  } else if(t.matches("input[data-loop]")){
+    const parts = t.dataset.loop.split(":");
+    const sid = parts[0], i = +parts[1];
+    const arr = loopState[sid] || [false,false,false,false,false];
+    arr[i] = t.checked; loopState[sid] = arr; saveJSON(KEY_LOOP, loopState);
+    if(arr.every(Boolean)){ done.add(sid); save(); }
+    const sd = document.getElementById("stepdone");
+    if(sd) sd.checked = done.has(sid);
+    refresh();
+  }
+});
+document.getElementById("q").addEventListener("input", applyFilter);
+document.getElementById("hidedone").addEventListener("change", applyFilter);
+document.getElementById("nextinc").addEventListener("click", ()=>{
+  const nxt = STEPS.find(s=>!done.has(s.id));
+  location.hash = nxt ? "#/step/"+nxt.id : "#/";
+});
+let resetTimer = null;
+document.getElementById("reset").addEventListener("click", e=>{
+  const b = e.currentTarget;
+  if(!resetTimer){
+    b.textContent = "Click again to clear all progress";
+    resetTimer = setTimeout(()=>{ resetTimer=null; b.textContent="Reset all progress"; }, 4000);
+    return;
+  }
+  clearTimeout(resetTimer); resetTimer=null; b.textContent="Reset all progress";
+  done = new Set(); checks = {}; loopState = {};
+  save(); saveJSON(KEY_CK, checks); saveJSON(KEY_LOOP, loopState);
+  refresh(); route();
+});
+document.getElementById("themebtn").addEventListener("click", ()=>{
+  const root = document.documentElement;
+  const isDark = root.dataset.theme ? root.dataset.theme==="dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+  root.dataset.theme = isDark ? "light" : "dark";
+});
+document.getElementById("bk-show").addEventListener("click", ()=>{
+  const box = document.getElementById("backup"); box.hidden = false;
+  box.value = JSON.stringify({done:[...done], checks:checks, loop:loopState}, null, 1);
+});
+document.getElementById("bk-restore").addEventListener("click", ()=>{
+  const box = document.getElementById("backup"); box.hidden = false;
+  try{
+    const d = JSON.parse(box.value);
+    done = new Set(d.done||[]); checks = d.checks||{}; loopState = d.loop||{};
+    save(); saveJSON(KEY_CK, checks); saveJSON(KEY_LOOP, loopState);
+    refresh(); route();
+    box.value = "Restored.";
+  }catch(err){ box.value = "That text is not a valid backup."; }
+});
+window.addEventListener("hashchange", route);
+route();
+refresh();
+</script>
+</body>
+</html>
