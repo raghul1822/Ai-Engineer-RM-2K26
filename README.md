@@ -2,7 +2,7 @@
  
 A single-page, browser-based roadmap for a self-study path to AI Engineer roles (GenAI and Agentic AI). It covers 56 steps across 13 phases, with a teaching strategy, a checkpoint, concept breakdowns and a completion checklist for each phase, plus a progress dashboard that updates as you tick steps off.
  
-**Live demo:** https://raghul1802.github.io/ai-engineer-roadmap/
+**Live demo:** https://raghul1822.github.io/Ai-Engineer-RM-2K26/AI_Engineer_RM.html
  
 > Replace the link above if your repository has a different name.
  
